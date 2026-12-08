@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    name: Rust build & tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build diffo-cli
+        run: cargo build --locked -p diffo-cli
+      - name: Run diffo-core tests
+        run: cargo test --locked -p diffo-core
+      - name: Run diffo-cli tests
+        run: cargo test --locked -p diffo-cli
+
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Run diffo_hypothesis and schema tests
+        run: uv run --frozen pytest py/ agents/test_input_types.py

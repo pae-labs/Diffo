@@ -1,0 +1,267 @@
+{
+  "checks": [
+    {
+      "unit": "new",
+      "restriction": "range_step_nonzero",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "0"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "range",
+          "error": "ValueError: range() arg 3 must not be zero",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "len",
+      "restriction": "len_fits",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "9223372036854775808"
+          },
+          "s": {
+            "int": "1"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "len",
+          "error": "OverflowError: Python int too large to convert to C ssize_t",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "get",
+      "restriction": "index_in_range",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "i": {
+            "int": "3"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "getitem",
+          "error": "IndexError: range object index out of range",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "get",
+      "restriction": "index_in_range",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "i": {
+            "int": "-4"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "getitem",
+          "error": "IndexError: range object index out of range",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "search",
+      "restriction": "index_member",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "x": {
+            "int": "3"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "index(int)",
+          "error": "ValueError: range.index(x): x not in range",
+          "confirmed": true
+        },
+        {
+          "operation": "index(inherited int)",
+          "error": "ValueError: sequence.index(x): x not in sequence",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "slice",
+      "restriction": "slice_step_nonzero",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "u": {
+            "none": null
+          },
+          "v": {
+            "none": null
+          },
+          "t": {
+            "int": "0"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "slice.indices",
+          "error": "ValueError: slice step cannot be zero",
+          "confirmed": true
+        },
+        {
+          "operation": "range slice",
+          "error": "ValueError: slice step cannot be zero",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "errors",
+      "restriction": "slice_step_nonzero",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "u": {
+            "none": null
+          },
+          "v": {
+            "none": null
+          },
+          "t": {
+            "int": "0"
+          },
+          "n": {
+            "int": "3"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "slice.indices",
+          "error": "ValueError: slice step cannot be zero",
+          "confirmed": true
+        },
+        {
+          "operation": "range slice",
+          "error": "ValueError: slice step cannot be zero",
+          "confirmed": true
+        },
+        {
+          "operation": "list slice",
+          "error": "ValueError: slice step cannot be zero",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    },
+    {
+      "unit": "errors",
+      "restriction": "indices_length_nonnegative",
+      "value": {
+        "record": {
+          "a": {
+            "int": "0"
+          },
+          "b": {
+            "int": "3"
+          },
+          "s": {
+            "int": "1"
+          },
+          "u": {
+            "none": null
+          },
+          "v": {
+            "none": null
+          },
+          "t": {
+            "int": "1"
+          },
+          "n": {
+            "int": "-1"
+          }
+        }
+      },
+      "observations": [
+        {
+          "operation": "slice.indices",
+          "error": "ValueError: length should not be negative",
+          "confirmed": true
+        }
+      ],
+      "confirmed": true
+    }
+  ],
+  "confirmed": true
+}

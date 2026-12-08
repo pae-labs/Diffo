@@ -1,0 +1,15 @@
+# Compare the complete tagged output, including exception text in search/errors
+# tuples. No stripping, case folding, class aliasing, or range reconstruction.
+[comparison]
+values = "exact"
+errors = "exact"
+
+# Only top-level errors here. Setup and budget rejections are not results.
+[declared_errors]
+new = ["ValueError"]
+len = ["OverflowError"]
+bool = []
+get = ["IndexError"]
+search = []
+slice = ["ValueError"]
+errors = ["ValueError"]

@@ -1,0 +1,91 @@
+use subject::$receiver_type;
+use std::io::{self, BufRead, Write};
+
+type Interval = (i16, i16);
+
+// Parse just the bounded JSON array-of-integer-pairs ABI; the worker does not
+// add a JSON crate (or any other dependency) to the upstream lockfile.
+fn ws(input: &str) -> &str {
+    input.trim_start_matches([' ', '\t', '\r', '\n'])
+}
+
+fn token<'a>(input: &mut &'a str, ch: char) -> bool {
+    if let Some(rest) = ws(input).strip_prefix(ch) {
+        *input = rest;
+        true
+    } else {
+        false
+    }
+}
+
+fn integer(input: &mut &str) -> Option<i16> {
+    let text = ws(input);
+    let sign = usize::from(text.starts_with('-'));
+    let digits = text.as_bytes()[sign..].iter().take_while(|b| b.is_ascii_digit()).count();
+    if digits == 0 || digits > 3 || (digits > 1 && text.as_bytes()[sign] == b'0') {
+        return None;
+    }
+    let (number, rest) = text.split_at(sign + digits);
+    *input = rest;
+    number.parse().ok().filter(|n| (-127..=127).contains(n))
+}
+
+fn parse(mut input: &str, row: &mut [Interval; 8]) -> Option<usize> {
+    if !token(&mut input, '[') { return None; }
+    let mut n = 0;
+    if !token(&mut input, ']') {
+        loop {
+            if n == row.len() || !token(&mut input, '[') { return None; }
+            let lo = integer(&mut input)?;
+            if !token(&mut input, ',') { return None; }
+            let hi = integer(&mut input)?;
+            if !token(&mut input, ']') { return None; }
+            row[n] = (lo, hi);
+            n += 1;
+            if token(&mut input, ']') { break; }
+            if !token(&mut input, ',') { return None; }
+        }
+    }
+    ws(input).is_empty().then_some(n)
+}
+
+fn observe(row: &[Interval], out: &mut impl Write) -> io::Result<()> {
+    let mut set = $receiver_type::<i16>::$constructor();
+    write!(out, "[")?;
+    for (i, &(lo, hi)) in row.iter().enumerate() {
+        let changed: bool = set.$method(lo..=hi);
+        if i > 0 { write!(out, ",")?; }
+        write!(out, "[{changed},[")?;
+        for (j, range) in set.$observer().enumerate() {
+            if j > 0 { write!(out, ",")?; }
+            write!(out, "[{},{}]", range.start(), range.end())?;
+        }
+        write!(out, "]]")?;
+    }
+    writeln!(out, "]")?;
+    out.flush()
+}
+
+fn main() -> io::Result<()> {
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    let mut args = std::env::args().skip(1);
+    match (args.next().as_deref(), args.next()) {
+        (Some("--direct"), None) => {
+            let probes: &[&[Interval]] = &[$probes];
+            for row in probes { observe(row, &mut out)?; }
+        }
+        (None, None) => {
+            let mut input = io::stdin().lock();
+            let mut line = String::new();
+            let mut row = [(0, 0); 8];
+            while input.read_line(&mut line)? != 0 {
+                let n = parse(&line, &mut row).filter(|_| line.ends_with('\n'))
+                    .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "invalid interval row"))?;
+                observe(&row[..n], &mut out)?;
+                line.clear();
+            }
+        }
+        _ => return Err(io::Error::new(io::ErrorKind::InvalidInput, "invalid worker arguments")),
+    }
+    Ok(())
+}

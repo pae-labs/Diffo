@@ -1,0 +1,23 @@
+info: Metatheory.lean:376:0: 'Metatheory.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:377:0: 'Metatheory.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:378:0: 'Metatheory.none_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:379:0: 'Metatheory.violation_is_difference' does not depend on any axioms
+info: Metatheory.lean:380:0: 'Metatheory.agree_on_list_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:381:0: 'Metatheory.GroupClaim.broken_iff' depends on axioms: [propext]
+info: Metatheory.lean:382:0: 'Metatheory.group_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:383:0: 'Metatheory.group_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:384:0: 'Metatheory.toGroup_trueOf' does not depend on any axioms
+info: Metatheory.lean:385:0: 'Metatheory.toGroup_observes' depends on axioms: [propext]
+info: Metatheory.lean:386:0: 'Metatheory.toGroup_holds' depends on axioms: [propext, Quot.sound]
+info: Metatheory.lean:387:0: 'Metatheory.group_none_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:388:0: 'Metatheory.roundTrip_observes' depends on axioms: [propext]
+info: Metatheory.lean:389:0: 'Metatheory.monotone_observes' depends on axioms: [propext]
+info: Metatheory.lean:390:0: 'Metatheory.reachable_iff' depends on axioms: [propext, Quot.sound]
+info: Metatheory.lean:391:0: 'Metatheory.invariant_trueOf' depends on axioms: [propext, Quot.sound]
+info: Metatheory.lean:392:0: 'Metatheory.invariant_observes' depends on axioms: [propext]
+info: Metatheory.lean:393:0: 'Metatheory.exhaustive_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:394:0: 'Metatheory.overlap_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Metatheory.lean:395:0: 'Metatheory.via_same' depends on axioms: [propext, Quot.sound]
+info: Metatheory.lean:396:0: 'Metatheory.agree_via' does not depend on any axioms
+
+Checked on oncology, 2026-12-05, Lean v4.35.0: (cd lean && lake build Metatheory)

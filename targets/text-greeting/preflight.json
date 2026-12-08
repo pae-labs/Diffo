@@ -1,0 +1,4 @@
+{
+  "value": {"str": "HeLLo"},
+  "expected": {"ok": {"str": "You typed: HeLLo"}}
+}

@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "PyLean",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../vendor/python-formalization/lean",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "DiffoRangePilot",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

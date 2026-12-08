@@ -1,0 +1,39 @@
+import $module
+
+namespace DiffoDigitsDriver
+
+private def observe (bits : Nat) : IO String := do
+  let result := $endpoint bits 0 0
+  let digits : String := result.$digits
+  let point : Int := result.$decpt
+  let negative : Bool := result.$sign
+  if negative then throw <| IO.userError "negative result for positive input"
+  unless digits.length ≤ 256 && digits.toList.all (fun c => '0' ≤ c && c ≤ '9') do
+    throw <| IO.userError "invalid digit string"
+  return s!"{digits.length} {digits} {point}"
+
+def run (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for bits in ([$probes] : List Nat) do out.putStrLn (← observe bits)
+    out.flush
+    return
+  unless args.isEmpty do throw <| IO.userError "invalid worker arguments"
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let [op, arg] := (line.dropEnd 1).toString.splitOn " " | throw <| IO.userError "invalid request"
+    let some bits := arg.toNat? | throw <| IO.userError "invalid bits"
+    unless toString bits == arg && 0 < bits && bits ≤ 0x7fefffffffffffff do
+      throw <| IO.userError "expected positive finite binary64 bits"
+    match op with
+    | "e" => out.putStrLn arg
+    | "r" => out.putStrLn (← observe bits)
+    | _ => throw <| IO.userError "invalid operation"
+    out.flush
+
+end DiffoDigitsDriver
+
+def main := DiffoDigitsDriver.run

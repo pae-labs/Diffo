@@ -1,0 +1,45 @@
+use std::io::{self, BufRead, Write};
+
+mod subject {
+$declarations
+}
+const ENDPOINT: fn(&[u32], u32) -> $result = subject::$endpoint;
+const PROBES: &[(&[u32], u32)] = &[$probes];
+
+fn main() -> io::Result<()> {
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    if std::env::args().nth(1).as_deref() == Some("--direct") {
+        for &(xs, key) in PROBES {
+            writeln!(out, "{}", ENDPOINT(xs, key))?;
+        }
+        return out.flush();
+    }
+    let invalid = || io::Error::new(io::ErrorKind::InvalidData, "invalid word request");
+    let mut input = io::stdin().lock();
+    let mut line = String::new();
+    let mut xs = [0u32; 16];
+    loop {
+        line.clear();
+        if input.read_line(&mut line)? == 0 { break; }
+        let mut fields = line.strip_suffix('\n').ok_or_else(invalid)?.split(' ');
+        let op = fields.next().ok_or_else(invalid)?;
+        let parse = |s: &str| s.parse::<u32>().map_err(|_| invalid());
+        let key = parse(fields.next().ok_or_else(invalid)?)?;
+        let mut len = 0;
+        for field in fields {
+            *xs.get_mut(len).ok_or_else(invalid)? = parse(field)?;
+            len += 1;
+        }
+        match op {
+            "r" => writeln!(out, "{}", ENDPOINT(&xs[..len], key))?,
+            "e" => {
+                write!(out, "{key}")?;
+                for value in &xs[..len] { write!(out, " {value}")?; }
+                writeln!(out)?;
+            }
+            _ => return Err(invalid()),
+        }
+        out.flush()?;
+    }
+    Ok(())
+}

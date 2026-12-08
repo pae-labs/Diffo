@@ -1,0 +1,1142 @@
+[
+  {
+    "generator": "primary",
+    "unit": "new",
+    "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100072,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 94705,
+      "no_original_output": 0,
+      "unchecked": 5367
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 94643,
+          "unchecked": 5357
+        }
+      },
+      "seed": {
+        "accepted": 72,
+        "cells": {
+          "accepted_covered": 72
+        },
+        "inputs": 72,
+        "q_rows": {
+          "holds": 62,
+          "unchecked": 10
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100072
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100072,
+        "mean": 170966.32332720442,
+        "total": 17108941908
+      },
+      "driver": {
+        "calls": 100072,
+        "mean": 486967.93567631306,
+        "total": 48731855259
+      },
+      "lean": {
+        "calls": 100072,
+        "mean": 172872.36595651132,
+        "total": 17299683406
+      }
+    },
+    "inputs": 100072,
+    "accepted": 100072,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "ce3ad420c2bbdd2c06caf800504996f53b9604e2de300ae2b769e4dba5ec453d"
+  },
+  {
+    "generator": "primary",
+    "unit": "len",
+    "theorem": "PyLean.RangeSlice.lenOverflow_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 86427,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 13645
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 86427,
+      "no_original_output": 13645,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86357,
+        "cells": {
+          "accepted_covered": 86357,
+          "rejected_excluded": 13643
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 86357,
+          "no_original_output": 13643
+        }
+      },
+      "seed": {
+        "accepted": 70,
+        "cells": {
+          "accepted_covered": 70,
+          "rejected_excluded": 2
+        },
+        "inputs": 72,
+        "q_rows": {
+          "holds": 70,
+          "no_original_output": 2
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 86427,
+      "both_reject": 13645
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 86427,
+        "mean": 152653.23724067712,
+        "total": 13193361335
+      },
+      "driver": {
+        "calls": 100072,
+        "mean": 439709.454093053,
+        "total": 44002604490
+      },
+      "lean": {
+        "calls": 100072,
+        "mean": 161713.3713026621,
+        "total": 16182980493
+      }
+    },
+    "inputs": 100072,
+    "accepted": 86427,
+    "lean_rejection_reasons": {
+      "no_receiver": 13645
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "907b4f70b9909a69eeb35b3a15b550f501fd345013772bccf4cc36274b2afcf6"
+  },
+  {
+    "generator": "primary",
+    "unit": "bool",
+    "theorem": "PyLean.RangeSlice.rangeBoolNonEmpty_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 86126,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 13946
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 86126,
+      "no_original_output": 13946,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86056,
+        "cells": {
+          "accepted_covered": 86056,
+          "rejected_excluded": 13944
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 86056,
+          "no_original_output": 13944
+        }
+      },
+      "seed": {
+        "accepted": 70,
+        "cells": {
+          "accepted_covered": 70,
+          "rejected_excluded": 2
+        },
+        "inputs": 72,
+        "q_rows": {
+          "holds": 70,
+          "no_original_output": 2
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 86126,
+      "both_reject": 13946
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 86126,
+        "mean": 157680.20335322668,
+        "total": 13580365194
+      },
+      "driver": {
+        "calls": 100072,
+        "mean": 434849.1585658326,
+        "total": 43516224996
+      },
+      "lean": {
+        "calls": 100072,
+        "mean": 170307.76643816452,
+        "total": 17043038803
+      }
+    },
+    "inputs": 100072,
+    "accepted": 86126,
+    "lean_rejection_reasons": {
+      "no_receiver": 13946
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "72da082b5fc02a936fd90119958814f7ca3ffca422f3633d514d624ff2f93850"
+  },
+  {
+    "generator": "primary",
+    "unit": "get",
+    "theorem": "PyLean.RangeSlice.getItemSeq_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 86422,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 13657
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 86422,
+      "no_original_output": 13657,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86345,
+        "cells": {
+          "accepted_covered": 86345,
+          "rejected_excluded": 13655
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 86345,
+          "no_original_output": 13655
+        }
+      },
+      "seed": {
+        "accepted": 77,
+        "cells": {
+          "accepted_covered": 77,
+          "rejected_excluded": 2
+        },
+        "inputs": 79,
+        "q_rows": {
+          "holds": 77,
+          "no_original_output": 2
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 86422,
+      "both_reject": 13657
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 86422,
+        "mean": 161593.0191617875,
+        "total": 13965191902
+      },
+      "driver": {
+        "calls": 100079,
+        "mean": 471574.67082005215,
+        "total": 47194721481
+      },
+      "lean": {
+        "calls": 100079,
+        "mean": 169543.8726306218,
+        "total": 16967781229
+      }
+    },
+    "inputs": 100079,
+    "accepted": 86422,
+    "lean_rejection_reasons": {
+      "no_receiver": 13657
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "6a118cf0c0454d3d72f6a3d06e299967d529f6442b8f085638f9c4882931cdda"
+  },
+  {
+    "generator": "primary",
+    "unit": "search",
+    "theorem": "PyLean.RangeSlice.searchTwin_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 86436,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 13642
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 86436,
+      "no_original_output": 13642,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86360,
+        "cells": {
+          "accepted_covered": 86360,
+          "rejected_excluded": 13640
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 86360,
+          "no_original_output": 13640
+        }
+      },
+      "seed": {
+        "accepted": 76,
+        "cells": {
+          "accepted_covered": 76,
+          "rejected_excluded": 2
+        },
+        "inputs": 78,
+        "q_rows": {
+          "holds": 76,
+          "no_original_output": 2
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 86436,
+      "both_reject": 13642
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 86436,
+        "mean": 182064.5354944699,
+        "total": 15736930190
+      },
+      "driver": {
+        "calls": 100078,
+        "mean": 581171.0935670177,
+        "total": 58162440702
+      },
+      "lean": {
+        "calls": 100078,
+        "mean": 214316.26134615002,
+        "total": 21448342803
+      }
+    },
+    "inputs": 100078,
+    "accepted": 86436,
+    "lean_rejection_reasons": {
+      "no_receiver": 13642
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "be3fd0b8406cf6e70d2a3eb37f875b160f6417ff039ec7587f95c32c3d7db86c"
+  },
+  {
+    "generator": "primary",
+    "unit": "slice",
+    "theorem": "PyLean.RangeSlice.rangeSliceSeq_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 74759,
+      "accepted_excluded": 11833,
+      "rejected_covered": 0,
+      "rejected_excluded": 13488
+    },
+    "q_rows": {
+      "excluded": 11833,
+      "fails": 0,
+      "holds": 73759,
+      "no_original_output": 13488,
+      "unchecked": 1000
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86514,
+        "cells": {
+          "accepted_covered": 74684,
+          "accepted_excluded": 11830,
+          "rejected_excluded": 13486
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "excluded": 11830,
+          "holds": 73695,
+          "no_original_output": 13486,
+          "unchecked": 989
+        }
+      },
+      "seed": {
+        "accepted": 78,
+        "cells": {
+          "accepted_covered": 75,
+          "accepted_excluded": 3,
+          "rejected_excluded": 2
+        },
+        "inputs": 80,
+        "q_rows": {
+          "excluded": 3,
+          "holds": 64,
+          "no_original_output": 2,
+          "unchecked": 11
+        }
+      }
+    },
+    "findings": {
+      "spec_excludes_input|error:ValueError|rejected:precondition|excluded": {
+        "count": 11833,
+        "reduction": {
+          "attempts": 3,
+          "incidents": [],
+          "restrictions": {
+            "integer_bits": true,
+            "range_step_nonzero": true,
+            "slice_step_nonzero": false
+          },
+          "status": "reduced",
+          "witness": {
+            "cell": "accepted_excluded",
+            "comparison_rule": null,
+            "finding_class": "spec_excludes_input|error:ValueError|rejected:precondition|excluded",
+            "lean": {
+              "rejected": "precondition"
+            },
+            "lean_kind": "rejected:precondition",
+            "original": {
+              "error": "ValueError: slice step cannot be zero"
+            },
+            "original_kind": "error:ValueError",
+            "q": null,
+            "q_row": "excluded",
+            "timing_ns": {
+              "driver": 878691,
+              "lean": 150053
+            },
+            "value": {
+              "record": {
+                "a": {
+                  "int": "0"
+                },
+                "b": {
+                  "int": "0"
+                },
+                "s": {
+                  "none": null
+                },
+                "t": {
+                  "int": "0"
+                },
+                "u": {
+                  "none": null
+                },
+                "v": {
+                  "none": null
+                }
+              }
+            },
+            "verdict": "spec_excludes_input"
+          }
+        },
+        "smallest_observed_id": 43559
+      }
+    },
+    "verdicts": {
+      "agree": 74759,
+      "both_reject": 13488,
+      "spec_excludes_input": 11833
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 74759,
+        "mean": 227479.86587568052,
+        "total": 17006167293
+      },
+      "driver": {
+        "calls": 100080,
+        "mean": 599031.32176259,
+        "total": 59951054682
+      },
+      "lean": {
+        "calls": 100080,
+        "mean": 206365.96429856116,
+        "total": 20653105707
+      }
+    },
+    "inputs": 100080,
+    "accepted": 86592,
+    "lean_rejection_reasons": {
+      "no_receiver": 13488,
+      "precondition": 11833
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "37dbcf3ad29781f3f3c47bb3e4e558ebcd87a9e90c27bd092367611b2a593d88"
+  },
+  {
+    "generator": "primary",
+    "unit": "errors",
+    "theorem": "PyLean.RangeSlice.sliceErrors_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 86377,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 13703
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 86377,
+      "no_original_output": 13703,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 86299,
+        "cells": {
+          "accepted_covered": 86299,
+          "rejected_excluded": 13701
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 86299,
+          "no_original_output": 13701
+        }
+      },
+      "seed": {
+        "accepted": 78,
+        "cells": {
+          "accepted_covered": 78,
+          "rejected_excluded": 2
+        },
+        "inputs": 80,
+        "q_rows": {
+          "holds": 78,
+          "no_original_output": 2
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 86377,
+      "both_reject": 13703
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 86377,
+        "mean": 177793.56538198827,
+        "total": 15357274797
+      },
+      "driver": {
+        "calls": 100080,
+        "mean": 554284.5149480415,
+        "total": 55472794256
+      },
+      "lean": {
+        "calls": 100080,
+        "mean": 190685.93979816147,
+        "total": 19083848855
+      }
+    },
+    "inputs": 100080,
+    "accepted": 86377,
+    "lean_rejection_reasons": {
+      "no_receiver": 13703
+    },
+    "slice_errors_holds_by_branch": {
+      "negative_length": 43041,
+      "vacuous": 37400,
+      "zero_step": 5936
+    },
+    "sha256_uncompressed_jsonl": "5a966e0a2ce136a854e54c34e73d7edb013c6f121543505200a8ca7b99521149"
+  },
+  {
+    "generator": "independent",
+    "unit": "new",
+    "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100070,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 84396,
+      "no_original_output": 0,
+      "unchecked": 15674
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 84342,
+          "unchecked": 15658
+        }
+      },
+      "seed": {
+        "accepted": 70,
+        "cells": {
+          "accepted_covered": 70
+        },
+        "inputs": 70,
+        "q_rows": {
+          "holds": 54,
+          "unchecked": 16
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100070
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100070,
+        "mean": 253719.83130808434,
+        "total": 25389743519
+      },
+      "driver": {
+        "calls": 100070,
+        "mean": 488887.2473568502,
+        "total": 48922946843
+      },
+      "lean": {
+        "calls": 100070,
+        "mean": 236558.03094833618,
+        "total": 23672362157
+      }
+    },
+    "inputs": 100070,
+    "accepted": 100070,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "b60f421cb5e3b67fd49e2183cf9763e71ed0520563723efb0589e247635a6cdb"
+  },
+  {
+    "generator": "independent",
+    "unit": "len",
+    "theorem": "PyLean.RangeSlice.lenOverflow_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100069,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 100069,
+      "no_original_output": 0,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 100000
+        }
+      },
+      "seed": {
+        "accepted": 69,
+        "cells": {
+          "accepted_covered": 69
+        },
+        "inputs": 69,
+        "q_rows": {
+          "holds": 69
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100069
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100069,
+        "mean": 191201.77223715637,
+        "total": 19133370146
+      },
+      "driver": {
+        "calls": 100069,
+        "mean": 447446.3804374981,
+        "total": 44775511844
+      },
+      "lean": {
+        "calls": 100069,
+        "mean": 201661.23848544504,
+        "total": 20180038474
+      }
+    },
+    "inputs": 100069,
+    "accepted": 100069,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "26b5692b4220f870c8cd9503417a8c68b04aa27a57c2405b0a5eabf905182bd2"
+  },
+  {
+    "generator": "independent",
+    "unit": "bool",
+    "theorem": "PyLean.RangeSlice.rangeBoolNonEmpty_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100069,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 100069,
+      "no_original_output": 0,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 100000
+        }
+      },
+      "seed": {
+        "accepted": 69,
+        "cells": {
+          "accepted_covered": 69
+        },
+        "inputs": 69,
+        "q_rows": {
+          "holds": 69
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100069
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100069,
+        "mean": 173663.58039952433,
+        "total": 17378340827
+      },
+      "driver": {
+        "calls": 100069,
+        "mean": 401787.7346930618,
+        "total": 40206496823
+      },
+      "lean": {
+        "calls": 100069,
+        "mean": 183598.0439097023,
+        "total": 18372472656
+      }
+    },
+    "inputs": 100069,
+    "accepted": 100069,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "021d476a9aeadf4550db35a8807a9d50ab3cac55570b1dc82a13c3a094f39d62"
+  },
+  {
+    "generator": "independent",
+    "unit": "get",
+    "theorem": "PyLean.RangeSlice.getItemSeq_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100092,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 100092,
+      "no_original_output": 0,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 100000
+        }
+      },
+      "seed": {
+        "accepted": 92,
+        "cells": {
+          "accepted_covered": 92
+        },
+        "inputs": 92,
+        "q_rows": {
+          "holds": 92
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100092
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100092,
+        "mean": 216756.87907125446,
+        "total": 21695629540
+      },
+      "driver": {
+        "calls": 100092,
+        "mean": 461845.6807636974,
+        "total": 46227057879
+      },
+      "lean": {
+        "calls": 100092,
+        "mean": 221653.77331854694,
+        "total": 22185769479
+      }
+    },
+    "inputs": 100092,
+    "accepted": 100092,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "32b5f156ebf30e2413ae8f8320ba3c1c7630b850202cef8f88eaa2409e4c7f97"
+  },
+  {
+    "generator": "independent",
+    "unit": "search",
+    "theorem": "PyLean.RangeSlice.searchTwin_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100115,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 100115,
+      "no_original_output": 0,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 100000
+        }
+      },
+      "seed": {
+        "accepted": 115,
+        "cells": {
+          "accepted_covered": 115
+        },
+        "inputs": 115,
+        "q_rows": {
+          "holds": 115
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100115
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100115,
+        "mean": 248972.78853318683,
+        "total": 24925910724
+      },
+      "driver": {
+        "calls": 100115,
+        "mean": 630860.5926384658,
+        "total": 63158608232
+      },
+      "lean": {
+        "calls": 100115,
+        "mean": 291686.24466863106,
+        "total": 29202168385
+      }
+    },
+    "inputs": 100115,
+    "accepted": 100115,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "d60503bcc55bf39e7cca7ad60f2a152de07120f9896d7defdf3f28c9bd828a84"
+  },
+  {
+    "generator": "independent",
+    "unit": "slice",
+    "theorem": "PyLean.RangeSlice.rangeSliceSeq_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 85572,
+      "accepted_excluded": 14543,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 14543,
+      "fails": 0,
+      "holds": 78962,
+      "no_original_output": 0,
+      "unchecked": 6610
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 85458,
+          "accepted_excluded": 14542
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "excluded": 14542,
+          "holds": 78872,
+          "unchecked": 6586
+        }
+      },
+      "seed": {
+        "accepted": 115,
+        "cells": {
+          "accepted_covered": 114,
+          "accepted_excluded": 1
+        },
+        "inputs": 115,
+        "q_rows": {
+          "excluded": 1,
+          "holds": 90,
+          "unchecked": 24
+        }
+      }
+    },
+    "findings": {
+      "spec_excludes_input|error:ValueError|rejected:precondition|excluded": {
+        "count": 14543,
+        "reduction": {
+          "attempts": 1,
+          "incidents": [],
+          "restrictions": {
+            "integer_bits": true,
+            "range_step_nonzero": true,
+            "slice_step_nonzero": false
+          },
+          "status": "reduced",
+          "witness": {
+            "batch": -1,
+            "cell": "accepted_excluded",
+            "comparison_rule": null,
+            "finding_class": "spec_excludes_input|error:ValueError|rejected:precondition|excluded",
+            "id": 60,
+            "lean": {
+              "rejected": "precondition"
+            },
+            "lean_kind": "rejected:precondition",
+            "original": {
+              "error": "ValueError: slice step cannot be zero"
+            },
+            "original_kind": "error:ValueError",
+            "q": null,
+            "q_row": "excluded",
+            "source": "seed",
+            "timing_ns": {
+              "driver": 273754,
+              "lean": 84866
+            },
+            "value": {
+              "record": {
+                "a": {
+                  "int": "0"
+                },
+                "b": {
+                  "int": "0"
+                },
+                "s": {
+                  "none": null
+                },
+                "t": {
+                  "int": "0"
+                },
+                "u": {
+                  "none": null
+                },
+                "v": {
+                  "none": null
+                }
+              }
+            },
+            "verdict": "spec_excludes_input"
+          }
+        },
+        "smallest_observed_id": 60
+      }
+    },
+    "verdicts": {
+      "agree": 85572,
+      "spec_excludes_input": 14543
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 85572,
+        "mean": 385152.8589024447,
+        "total": 32958300442
+      },
+      "driver": {
+        "calls": 100115,
+        "mean": 682490.5479998002,
+        "total": 68327541213
+      },
+      "lean": {
+        "calls": 100115,
+        "mean": 343022.5740698197,
+        "total": 34341705003
+      }
+    },
+    "inputs": 100115,
+    "accepted": 100115,
+    "lean_rejection_reasons": {
+      "precondition": 14543
+    },
+    "slice_errors_holds_by_branch": {},
+    "sha256_uncompressed_jsonl": "642cf50d09f4fc788f8e597e599ac865c078634f253c1087e802fe91a75a2fe0"
+  },
+  {
+    "generator": "independent",
+    "unit": "errors",
+    "theorem": "PyLean.RangeSlice.sliceErrors_proven",
+    "seed": 1729,
+    "batch_size": 500,
+    "cells": {
+      "accepted_covered": 100115,
+      "accepted_excluded": 0,
+      "rejected_covered": 0,
+      "rejected_excluded": 0
+    },
+    "q_rows": {
+      "excluded": 0,
+      "fails": 0,
+      "holds": 100115,
+      "no_original_output": 0,
+      "unchecked": 0
+    },
+    "by_source": {
+      "random": {
+        "accepted": 100000,
+        "cells": {
+          "accepted_covered": 100000
+        },
+        "inputs": 100000,
+        "q_rows": {
+          "holds": 100000
+        }
+      },
+      "seed": {
+        "accepted": 115,
+        "cells": {
+          "accepted_covered": 115
+        },
+        "inputs": 115,
+        "q_rows": {
+          "holds": 115
+        }
+      }
+    },
+    "findings": {},
+    "verdicts": {
+      "agree": 100115
+    },
+    "timing_ns": {
+      "check_q": {
+        "calls": 100115,
+        "mean": 216270.2433301703,
+        "total": 21651895411
+      },
+      "driver": {
+        "calls": 100115,
+        "mean": 560615.3268641062,
+        "total": 56126003449
+      },
+      "lean": {
+        "calls": 100115,
+        "mean": 228187.83503970434,
+        "total": 22845025105
+      }
+    },
+    "inputs": 100115,
+    "accepted": 100115,
+    "lean_rejection_reasons": {},
+    "slice_errors_holds_by_branch": {
+      "negative_length": 10857,
+      "vacuous": 76049,
+      "zero_step": 13209
+    },
+    "sha256_uncompressed_jsonl": "b85357fb6cb765064cc3ef5fd22076ebd990d0f6e3ec67a3153779eab3b1803c"
+  }
+]

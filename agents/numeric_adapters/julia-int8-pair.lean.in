@@ -1,0 +1,45 @@
+import $module
+
+namespace DiffoInt8Driver
+
+private def observe (a b : Int) : IO String := do
+  let result : JuliaLean.Jl (JuliaLean.JInt .i8) :=
+    $endpoint (JuliaLean.JInt.lit .i8 a) (JuliaLean.JInt.lit .i8 b)
+  match result with
+  | .ok value => return toString value.val
+  | .error (.overflowError _) => return "!OverflowError"
+  | .error .divideError => return "!DivideError"
+  | .error (.domainError _) => return "!DomainError"
+  | .error (.inexactError _) => return "!InexactError"
+  | .error err => throw <| IO.userError s!"unexpected model exception: {repr err}"
+
+private def int8Field (s : String) : Option Int := do
+  guard (s.length ≤ 4)
+  let n ← s.toInt?
+  guard (toString n == s && n ≥ -128 && n ≤ 127)
+  return n
+
+def run (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for (a, b) in ([$probes] : List (Int × Int)) do out.putStrLn (← observe a b)
+    out.flush
+    return
+  unless args.isEmpty do throw <| IO.userError "invalid worker arguments"
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let [op, x, y] := (line.dropEnd 1).toString.splitOn " " | throw <| IO.userError "invalid request"
+    let some a := int8Field x | throw <| IO.userError "invalid first Int8"
+    let some b := int8Field y | throw <| IO.userError "invalid second Int8"
+    match op with
+    | "e" => out.putStrLn s!"{a} {b}"
+    | "r" => out.putStrLn (← observe a b)
+    | _ => throw <| IO.userError "invalid operation"
+    out.flush
+
+end DiffoInt8Driver
+
+def main := DiffoInt8Driver.run

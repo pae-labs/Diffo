@@ -1,0 +1,45 @@
+# Required fields of each input record and their allowed wire tags.
+# `none` is a tagged value, not permission to leave the field out.
+[new]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+
+[len]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+
+[bool]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+
+[get]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+i = ["int"]
+
+[search]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+x = ["int"]
+
+[slice]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+u = ["int", "none"]
+v = ["int", "none"]
+t = ["int", "none"]
+
+[errors]
+a = ["int"]
+b = ["int"]
+s = ["int", "none"]
+u = ["int", "none"]
+v = ["int", "none"]
+t = ["int", "none"]
+n = ["int"]

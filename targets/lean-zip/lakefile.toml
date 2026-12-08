@@ -1,0 +1,16 @@
+name = "diffo-lean-zip"
+defaultTargets = ["roundtrip"]
+
+[[require]]
+name = "lean-zip"
+git = "https://github.com/kim-em/lean-zip"
+rev = "2f7a63f38195bc667a926881b55d10c9f8a88eeb"
+
+# Compile the shared checker with this target's toolchain, in this package's cache.
+[[lean_lib]]
+name = "Diffo"
+srcDir = "../../lean"
+
+[[lean_exe]]
+name = "roundtrip"
+root = "Main"

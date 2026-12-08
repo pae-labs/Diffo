@@ -1,0 +1,79 @@
+# Target A. Paths are relative to this file; build commands run in the named cwd.
+# Fresh source builds on x86_64 Linux (LP64). GNU time -f '%e %M' measures
+# elapsed seconds and max RSS (KiB), not the aggregate RAM of parallel jobs.
+# Clone, toolchain installation and Lake's manifest update are excluded.
+
+#
+# From targets/pyform-range, on a fresh checkout with git, elan, a C compiler
+# and the CPython build dependencies installed:
+#   mkdir -p vendor
+#   git clone --depth 1 --branch v3.15.2 https://github.com/python/cpython.git vendor/cpython
+#   git init -q vendor/python-formalization
+#   git -C vendor/python-formalization fetch --depth 1 https://github.com/Broyojo/python-formalization.git 6eaf6979bc96a9041346dcc8f6c982a5669c6ba0
+#   git -C vendor/python-formalization checkout --detach FETCH_HEAD
+#   test "$(git -C vendor/cpython rev-parse HEAD)" = 5e58eaad7c58df58dfa8ea549c87996e01dd1077
+#   elan toolchain install leanprover/lean4:v4.35.0
+# Then run each build below in its cwd. No system Python installation is needed.
+[original]
+repo = "https://github.com/python/cpython.git"
+tag = "v3.15.2"
+commit = "5e58eaad7c58df58dfa8ea549c87996e01dd1077"
+checkout = "vendor/cpython"
+cwd = "vendor/cpython"
+build = "./configure --with-pydebug && make -j12"
+python = "vendor/cpython/python"
+driver = "driver/driver.py"
+run = ["vendor/cpython/python", "driver/driver.py"]
+wall_seconds = 55.01
+max_rss_kib = 235868
+
+[lean]
+repo = "https://github.com/Broyojo/python-formalization.git"
+commit = "6eaf6979bc96a9041346dcc8f6c982a5669c6ba0"
+checkout = "vendor/python-formalization"
+toolchain = "leanprover/lean4:v4.35.0"
+cwd = "lean"
+build = "lake build RangePilot"
+adapter_build = "lake build diffo-adapter"
+adapter = "lean/.lake/build/bin/diffo-adapter"
+coverage_adapter_build = "python3 build-coverage.py"
+coverage_adapter = "lean/.lake/build/bin/diffo-adapter-coverage"
+run = ["lean/.lake/build/bin/diffo-adapter"]
+coverage_run = ["lean/.lake/build/bin/diffo-adapter-coverage"]
+wall_seconds = 20.71
+max_rss_kib = 1630640
+
+# Each worker's command line, started in this directory. Generators run under
+# the workspace Python (`uv sync --frozen` at the repository root), never the
+# pinned interpreter under test.
+[generators]
+primary = ["uv", "run", "--frozen", "--no-sync", "python", "gen/range_args.py"]
+independent = ["uv", "run", "--frozen", "--no-sync", "python", "gen/range_independent.py"]
+
+[[unit]]
+name = "new"
+theorem = "PyLean.RangeSlice.rangeNewLength_proven"
+
+[[unit]]
+name = "len"
+theorem = "PyLean.RangeSlice.lenOverflow_proven"
+
+[[unit]]
+name = "get"
+theorem = "PyLean.RangeSlice.getItemSeq_proven"
+
+[[unit]]
+name = "search"
+theorem = "PyLean.RangeSlice.searchTwin_proven"
+
+[[unit]]
+name = "slice"
+theorem = "PyLean.RangeSlice.rangeSliceSeq_proven"
+
+[[unit]]
+name = "errors"
+theorem = "PyLean.RangeSlice.sliceErrors_proven"
+
+[[unit]]
+name = "bool"
+theorem = "PyLean.RangeSlice.rangeBoolNonEmpty_proven"

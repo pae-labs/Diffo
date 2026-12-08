@@ -1,0 +1,16 @@
+name = "DiffoRangePilot"
+defaultTargets = ["RangePilot"]
+
+[[require]]
+name = "PyLean"
+path = "../vendor/python-formalization/lean"
+
+[[lean_lib]]
+name = "RangePilot"
+
+[[lean_lib]]
+name = "DiffoAdapter"
+
+[[lean_exe]]
+name = "diffo-adapter"
+root = "DiffoAdapterMain"

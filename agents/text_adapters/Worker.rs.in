@@ -1,0 +1,59 @@
+use std::io::{self, BufRead, Write};
+
+mod subject {
+$declarations
+}
+
+const ENDPOINT: fn(&str) -> Option<String> = subject::$endpoint;
+const PROBES: &[&str] = &[$probes];
+
+// Direct observations are length-prefixed UTF-8, not service protocol frames.
+fn direct(out: &mut impl Write) -> io::Result<()> {
+    for &s in PROBES {
+        match ENDPOINT(s) {
+            None => out.write_all(b"-")?,
+            Some(value) => {
+                write!(out, "{}:", value.len())?;
+                out.write_all(value.as_bytes())?;
+            }
+        }
+    }
+    out.flush()
+}
+
+fn reply(out: &mut impl Write, value: Option<&str>) -> io::Result<()> {
+    if let Some(s) = value {
+        const HEX: &[u8; 16] = b"0123456789abcdef";
+        out.write_all(b"+")?;
+        for b in s.bytes() {
+            out.write_all(&[HEX[(b >> 4) as usize], HEX[(b & 15) as usize]])?;
+        }
+    } else {
+        out.write_all(b"-")?;
+    }
+    out.write_all(b"\n")?;
+    out.flush()
+}
+
+fn main() -> io::Result<()> {
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    if std::env::args().nth(1).as_deref() == Some("--direct") {
+        return direct(&mut out);
+    }
+    let mut input = io::stdin().lock();
+    let mut line = String::new();
+    loop {
+        line.clear();
+        if input.read_line(&mut line)? == 0 { return Ok(()) }
+        let Some(request) = line.strip_suffix('\n') else {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "unterminated request"));
+        };
+        if let Some(s) = request.strip_prefix('e') {
+            reply(&mut out, Some(s))?;
+        } else if let Some(s) = request.strip_prefix('r') {
+            reply(&mut out, ENDPOINT(s).as_deref())?;
+        } else {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "unknown request"));
+        }
+    }
+}

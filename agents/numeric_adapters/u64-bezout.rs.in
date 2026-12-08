@@ -1,0 +1,11 @@
+const ENDPOINT: fn(u64, u64) -> (u64, i128, i128) = subject::$endpoint;
+const PROBES: &[(u64, u64)] = &[$probes];
+
+fn parse(fields: &mut std::str::Split<char>) -> io::Result<(u64, u64)> {
+    Ok((number(fields.next())?, number(fields.next())?))
+}
+fn observe(out: &mut impl Write, (a, b): (u64, u64)) -> io::Result<()> {
+    let (g, x, y) = ENDPOINT(a, b);
+    writeln!(out, "{g} {x} {y}")
+}
+fn echo(out: &mut impl Write, (a, b): (u64, u64)) -> io::Result<()> { writeln!(out, "{a} {b}") }

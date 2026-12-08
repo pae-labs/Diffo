@@ -1,0 +1,46 @@
+import Std
+
+namespace AdapterSubject
+$declarations
+end AdapterSubject
+
+private def endpoint : String → Option String := AdapterSubject.$endpoint
+private def probes : List String := [$probes]
+
+-- This mode calls the selected declaration without parsing a worker request.
+private def direct (out : IO.FS.Stream) : IO Unit := do
+  for s in probes do
+    match endpoint s with
+    | none => out.putStr "-"
+    | some value =>
+      let bytes := value.toUTF8
+      out.putStr (toString bytes.size ++ ":")
+      out.write bytes
+  out.flush
+
+private def digit (n : Nat) : Char :=
+  Char.ofNat (if n < 10 then 48 + n else 87 + n)
+
+private def reply (value : Option String) : String := Id.run do
+  let some s := value | return "-"
+  let mut result := "+"
+  for b in s.toUTF8 do
+    result := (result.push (digit (b.toNat / 16))).push (digit (b.toNat % 16))
+  return result
+
+def main (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    direct out
+    return
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let s := (line.drop 1).dropRight 1
+    let value ← if line.startsWith "e" then pure (some s)
+                else if line.startsWith "r" then pure (endpoint s)
+                else throw <| IO.userError "unknown request"
+    out.putStrLn (reply value)
+    out.flush

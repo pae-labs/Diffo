@@ -1,0 +1,48 @@
+use std::io::{self, BufRead, Write};
+
+mod subject {
+$declarations
+}
+
+$profile
+
+fn invalid() -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, "invalid numeric request")
+}
+
+fn number<T: std::str::FromStr>(s: Option<&str>) -> io::Result<T> {
+    let s = s.ok_or_else(invalid)?;
+    let digits = s.strip_prefix('-').unwrap_or(s);
+    if s.len() > 20 || digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) ||
+        (digits.starts_with('0') && s != "0") {
+        return Err(invalid());
+    }
+    s.parse().map_err(|_| invalid())
+}
+
+fn main() -> io::Result<()> {
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    if std::env::args().nth(1).as_deref() == Some("--direct") {
+        for &args in PROBES {
+            observe(&mut out, args)?;
+        }
+        return out.flush();
+    }
+    let mut input = io::stdin().lock();
+    let mut line = String::new();
+    loop {
+        line.clear();
+        if input.read_line(&mut line)? == 0 { break; }
+        let mut fields = line.strip_suffix('\n').ok_or_else(invalid)?.split(' ');
+        let op = fields.next();
+        let args = parse(&mut fields)?;
+        if fields.next().is_some() { return Err(invalid()); }
+        match op {
+            Some("r") => observe(&mut out, args)?,
+            Some("e") => echo(&mut out, args)?,
+            _ => return Err(invalid()),
+        }
+        out.flush()?;
+    }
+    Ok(())
+}

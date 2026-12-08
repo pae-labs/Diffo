@@ -1,0 +1,46 @@
+import json
+import sys
+
+sys.path.insert(0, '/build/python')
+from $module import $receiver as Subject
+if getattr(sys.modules['$module'], '__file__', None) != $module_file:
+    raise ImportError('selected Python module was not loaded from the staged package')
+
+
+def observe(points):
+    if (type(points) is not list or len(points) not in (2, 4, 6, 8) or any(
+            type(p) is not int or not (1 <= p <= 8 if i % 2 == 0 else -8 <= p <= 0)
+            for i, p in enumerate(points))):
+        raise ValueError('expected a bounded alternating cycle')
+    angles = [abs(p - points[i - 1]) for i, p in enumerate(points)]
+    rows = []
+    for row in Subject(angles, $tolerance=0).$property:
+        if row.$kind_field == $tt_tag:
+            k, = row.$creases_field
+            header = [0, k, row.$tortilla_field]
+        elif row.$kind_field == $tc_tag:
+            k, other = row.$creases_field
+            header = [1, k, other]
+        else:
+            raise ValueError('unexpected upstream row family')
+        for a, b in sorted(row.$terms_field):
+            header.extend((a, b))
+        rows.append(header)
+    rows.sort()
+    return rows
+
+
+def emit(points):
+    print(json.dumps(observe(points), separators=(',', ':')), flush=True)
+
+
+if sys.argv[1:] == ['--direct']:
+    for points in [$probes]:
+        emit(points)
+elif len(sys.argv) == 1:
+    for frame in sys.stdin.buffer:
+        if not frame.endswith(b'\n'):
+            raise ValueError('unterminated request')
+        emit(json.loads(frame))
+else:
+    raise ValueError('invalid worker arguments')

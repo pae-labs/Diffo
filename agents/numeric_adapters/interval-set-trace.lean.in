@@ -1,0 +1,50 @@
+import $module
+import Lean.Data.Json
+
+namespace DiffoIntervalDriver
+open Lean
+
+private abbrev Interval := Int × Int
+private abbrev Trace := List (Bool × List Interval)
+
+private def ranges (state : $state_type) : List Interval :=
+  state.$ranges_field.map (fun r => (r.val.$lo_field, r.val.$hi_field))
+
+private def observe (row : List Interval) : Trace := Id.run do
+  let mut state : $state_type := ⟨[], by simp⟩
+  let mut previous : List Interval := []
+  let mut trace := []
+  for (lo, hi) in row do
+    state := $endpoint state (⟨lo, hi⟩ : $range_type)
+    let current := ranges state
+    trace := (current != previous, current) :: trace
+    previous := current
+  return trace.reverse
+
+private def parseRow (line : String) : Except String (List Interval) := do
+  let row : List Interval ← fromJson? (← Json.parse line)
+  unless row.length ≤ 8 && row.all (fun (lo, hi) =>
+      -127 ≤ lo && lo ≤ 127 && -127 ≤ hi && hi ≤ 127) do
+    throw "interval row outside bounds"
+  return row
+
+def run (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for row in ([$probes] : List (List Interval)) do
+      out.putStrLn (toJson (observe row)).compress
+    out.flush
+    return
+  unless args.isEmpty do throw <| IO.userError "invalid worker arguments"
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let row ← IO.ofExcept (parseRow line)
+    out.putStrLn (toJson (observe row)).compress
+    out.flush
+
+end DiffoIntervalDriver
+
+def main := DiffoIntervalDriver.run

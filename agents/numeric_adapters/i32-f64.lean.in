@@ -1,0 +1,10 @@
+private def endpoint : Int32 → Float := $endpoint
+private def probes : List Int32 := [$probes]
+private def observe (a : Int32) : String := toString (endpoint a).toBits
+private def echoInput (a : Int32) : String := toString a.toInt
+private def parseInput (fields : List String) : Option Int32 := do
+  let [s] := fields | none
+  guard (s.length ≤ 11)
+  let n ← s.toInt?
+  guard (toString n == s && n ≥ -2147483648 && n ≤ 2147483647)
+  return n.toInt32

@@ -1,0 +1,20 @@
+[original]
+repo = "https://github.com/holcombet/verifying-heapsort-in-lean.git"
+commit = "d05d3f96fd93eb905bb3749eb086a952127b1067"
+ghc = "9.6.7"
+run = ["python3", "-B", "worker.py", "haskell"]
+
+[lean]
+repo = "https://github.com/holcombet/verifying-heapsort-in-lean.git"
+commit = "d05d3f96fd93eb905bb3749eb086a952127b1067"
+toolchain = "leanprover/lean4:v4.18.0"
+run = ["python3", "-B", "worker.py", "lean"]
+
+[generators]
+primary = ["python3", "-B", "generator.py"]
+ai-hypothesis = ["uv", "run", "--frozen", "--no-sync", "python", "-B", "generator_ai.py"]
+
+[[unit]]
+name = "heapSort"
+# Upstream insertion invariant; not a claim of observational equivalence.
+theorem = "invariant"

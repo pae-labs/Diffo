@@ -1,0 +1,21 @@
+[original]
+repo = "https://github.com/ndbroadbent/lean_experiment.git"
+commit = "90a97b5236aca5f0092428c82f378506c014275f"
+source = "experiments/rust/src/strings.rs"
+sha256 = "e6a5813eb7f2ae85d98aab74ec9cfecc3e1f24f2702508373a46865db598e93b"
+run = ["python3", "-IB", "worker.py", "original"]
+
+[lean]
+repo = "https://github.com/ndbroadbent/lean_experiment.git"
+commit = "90a97b5236aca5f0092428c82f378506c014275f"
+source = "experiments/LeanExperiment/Example5_Validation.lean"
+sha256 = "6aa492cff972252188b41cc9e6bb06fe6dc99f7695e0d8913a2e07a22a802644"
+toolchain = "leanprover/lean4:v4.18.0"
+run = ["python3", "-IB", "worker.py", "lean"]
+
+[generators]
+
+[[unit]]
+name = "processInput"
+# Related theorem about validateAndProcess, not processInput. No theorem is checked.
+theorem = "Example5.valid_length_succeeds"

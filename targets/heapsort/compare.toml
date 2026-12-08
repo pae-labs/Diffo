@@ -1,0 +1,6 @@
+[comparison]
+values = "exact"
+errors = "exact"
+
+[declared_errors]
+heapSort = []

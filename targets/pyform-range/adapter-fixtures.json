@@ -1,0 +1,126 @@
+{
+  "test_root": "Lib/test",
+  "echo": [
+    {"none": null},
+    {"bool": false},
+    {"bool": true},
+    {"int": "0"},
+    {"int": "-170141183460469231731687303715884105728"},
+    {"int": "115792089237316195423570985008687907853269984665640564039457584007913129639937"},
+    {"str": "héllo\n\"\\"},
+    {"tuple": []},
+    {"record": {}},
+    {"record": {"mixed": {"tuple": [
+      {"none": null},
+      {"bool": false},
+      {"record": {"nested": {"tuple": [{"str": "雪"}, {"int": "-1"}]}}}
+    ]}}}
+  ],
+  "fixtures": [
+    {
+      "unit": "new", "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+      "value": {"record": {"a": {"int": "10"}, "b": {"int": "0"}, "s": {"int": "-3"}}},
+      "source": "test_range.py:710",
+      "quote": "self.assert_attrs(range(10, 0, -3), 10, 0, -3)",
+      "expect": 10, "path": [0]
+    },
+    {
+      "unit": "new", "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+      "value": {"record": {"a": {"int": "10"}, "b": {"int": "0"}, "s": {"int": "-3"}}},
+      "source": "test_range.py:710",
+      "quote": "self.assert_attrs(range(10, 0, -3), 10, 0, -3)",
+      "expect": 0, "path": [1]
+    },
+    {
+      "unit": "new", "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+      "value": {"record": {"a": {"int": "10"}, "b": {"int": "0"}, "s": {"int": "-3"}}},
+      "source": "test_range.py:710",
+      "quote": "self.assert_attrs(range(10, 0, -3), 10, 0, -3)",
+      "expect": -3, "path": [2]
+    },
+    {
+      "unit": "new", "theorem": "PyLean.RangeSlice.rangeNewLength_proven",
+      "value": {"record": {"a": {"int": "1"}, "b": {"int": "2"}, "s": {"int": "0"}}},
+      "source": "test_range.py:79",
+      "quote": "self.assertRaises(ValueError, range, 1, 2, 0)",
+      "expect": "ValueError", "error": true
+    },
+    {
+      "unit": "len", "theorem": "PyLean.RangeSlice.lenOverflow_proven",
+      "value": {"record": {"a": {"int": "100000000000000000000"}, "b": {"int": "100000000000000000010"}, "s": {"int": "3"}}},
+      "source": "test_range.py:109",
+      "quote": "self.assertEqual(len(x), 4)",
+      "expect": 4
+    },
+    {
+      "unit": "len", "theorem": "PyLean.RangeSlice.lenOverflow_proven",
+      "value": {"record": {"a": {"int": "-9223372036854775807"}, "b": {"int": "9223372036854775807"}, "s": {"none": null}}},
+      "source": "test_range.py:180",
+      "quote": "self.assertRaises(OverflowError, len, x)",
+      "expect": "OverflowError", "error": true
+    },
+    {
+      "unit": "bool", "theorem": "PyLean.RangeSlice.rangeBoolNonEmpty_proven",
+      "value": {"record": {"a": {"int": "100000000000000000010"}, "b": {"int": "100000000000000000000"}, "s": {"int": "3"}}},
+      "source": "test_range.py:115",
+      "quote": "self.assertFalse(x)",
+      "expect": false
+    },
+    {
+      "unit": "get", "theorem": "PyLean.RangeSlice.getItemSeq_proven",
+      "value": {"record": {"a": {"int": "-9223372036854775807"}, "b": {"int": "9223372036854775807"}, "s": {"none": null}, "i": {"int": "9223372036854775808"}}},
+      "source": "test_range.py:185",
+      "quote": "self.assertEqual(x[idx], a+idx)",
+      "expect": 1
+    },
+    {
+      "unit": "search", "theorem": "PyLean.RangeSlice.searchTwin_proven",
+      "value": {"record": {"a": {"int": "0"}, "b": {"int": "10"}, "s": {"none": null}, "x": {"int": "1"}}},
+      "source": "test_range.py:600",
+      "quote": "self.assertIn(1, r)",
+      "expect": true, "path": [0]
+    },
+    {
+      "unit": "search", "theorem": "PyLean.RangeSlice.searchTwin_proven",
+      "value": {"record": {"a": {"int": "0"}, "b": {"int": "3"}, "s": {"none": null}, "x": {"int": "2"}}},
+      "source": "test_range.py:347",
+      "quote": "self.assertEqual(range(3).count(2), 1)",
+      "expect": 1, "path": [1]
+    },
+    {
+      "unit": "search", "theorem": "PyLean.RangeSlice.searchTwin_proven",
+      "value": {"record": {"a": {"int": "1"}, "b": {"int": "-10"}, "s": {"int": "-3"}, "x": {"int": "-5"}}},
+      "source": "test_range.py:298",
+      "quote": "self.assertEqual(range(1, -10, -3).index(-5), 2)",
+      "expect": 2, "path": [2]
+    },
+    {
+      "unit": "slice", "theorem": "PyLean.RangeSlice.rangeSliceSeq_proven",
+      "value": {"record": {"a": {"int": "0"}, "b": {"int": "10"}, "s": {"none": null}, "u": {"none": null}, "v": {"none": null}, "t": {"int": "-2"}}},
+      "source": "test_slice.py:170",
+      "quote": "self.assertEqual(slice(None,  None, -2).indices(10), (9, -1, -2))",
+      "expect": [9, -1, -2], "path": [0]
+    },
+    {
+      "unit": "slice", "theorem": "PyLean.RangeSlice.rangeSliceSeq_proven",
+      "value": {"record": {"a": {"int": "8"}, "b": {"int": "0"}, "s": {"int": "-3"}, "u": {"int": "-1"}, "v": {"int": "-3"}, "t": {"int": "-1"}}},
+      "source": "test_range.py:580",
+      "quote": "self.assertEqual(list(r[i]), list(r)[i])",
+      "expect": [2, 5], "path": [1], "as_sequence": true
+    },
+    {
+      "unit": "errors", "theorem": "PyLean.RangeSlice.sliceErrors_proven",
+      "value": {"record": {"a": {"int": "0"}, "b": {"int": "10"}, "s": {"none": null}, "u": {"none": null}, "v": {"none": null}, "t": {"none": null}, "n": {"int": "-1"}}},
+      "source": "test_slice.py:210",
+      "quote": "slice(None).indices(-1)",
+      "expect": "ValueError", "error": true
+    },
+    {
+      "unit": "errors", "theorem": "PyLean.RangeSlice.sliceErrors_proven",
+      "value": {"record": {"a": {"int": "0"}, "b": {"int": "5"}, "s": {"none": null}, "u": {"int": "0"}, "v": {"int": "10"}, "t": {"int": "0"}, "n": {"int": "5"}}},
+      "source": "test_slice.py:214",
+      "quote": "slice(0, 10, 0).indices(5)",
+      "expect": "ValueError", "path": [0], "error": true
+    }
+  ]
+}

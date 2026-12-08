@@ -1,0 +1,5 @@
+#!/bin/sh
+# A worker that answers every request with the directory it runs in.
+while IFS= read -r line; do
+  printf '{"cwd":"%s"}\n' "$PWD"
+done

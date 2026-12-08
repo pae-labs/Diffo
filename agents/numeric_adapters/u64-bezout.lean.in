@@ -1,0 +1,14 @@
+private def endpoint : Nat → Nat → Nat × Int × Int := $endpoint
+private def probes : List (Nat × Nat) := [$probes]
+private def observe (p : Nat × Nat) : String :=
+  let (g, x, y) := endpoint p.1 p.2
+  s!"{g} {x} {y}"
+private def echoInput (p : Nat × Nat) : String := s!"{p.1} {p.2}"
+private def parseWord (s : String) : Option Nat := do
+  guard (s.length ≤ 20)
+  let n ← s.toNat?
+  guard (toString n == s && n < 18446744073709551616)
+  return n
+private def parseInput (fields : List String) : Option (Nat × Nat) := do
+  let [a, b] := fields | none
+  return (← parseWord a, ← parseWord b)

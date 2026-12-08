@@ -1,0 +1,10 @@
+const ENDPOINT: fn(i32) -> f64 = subject::$endpoint;
+const PROBES: &[i32] = &[$probes];
+
+fn parse(fields: &mut std::str::Split<char>) -> io::Result<i32> { number(fields.next()) }
+// Lean's Float.toBits returns one NaN; the hardware's sign and payload are not part of the result.
+fn observe(out: &mut impl Write, arg: i32) -> io::Result<()> {
+    let result = ENDPOINT(arg);
+    writeln!(out, "{}", if result.is_nan() { 0x7ff8000000000000 } else { result.to_bits() })
+}
+fn echo(out: &mut impl Write, arg: i32) -> io::Result<()> { writeln!(out, "{arg}") }

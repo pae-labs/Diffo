@@ -1,0 +1,73 @@
+# Diffo
+
+Differential testing for executable Lean 4 models against the programs they describe.
+
+Diffo runs an original program (in C, Go, Haskell, Java, JavaScript, Julia, Python, Rust, etc.) and its executable Lean 4 model on the same generated inputs, classifies outcomes, shrinks discrepancies, and traces disagreements back to the Lean theorems.
+
+## Highlights
+
+- **Language-agnostic engine** (`diffo-core`, `diffo-fuzz`, `diffo-cli`): communicates with workers over a strict tagged-JSON line protocol (JSONL), supporting both random property-based testing (with automatic shrinking) and LibAFL coverage-guided fuzzing.
+- **Built-in harness qualification**: `preflight`, `check-driver`, `check-adapter` (codec round-trip, determinism, upstream examples, planted mutants), `check-restrictions`, and `check-input-types`.
+- **Real-world results**: **148 confirmed errors across 19 projects** (138 in Lean models, 10 in original programs; 131 reported in 34 issues, 25 fixed, 3 confirmed). See [docs/trophies/README.md](docs/trophies/README.md).
+
+## Quick Start
+
+### 1. Build `diffo`
+
+Requires Rust (`cargo`), Python 3.12+ with [`uv`](https://docs.astral.sh/uv/), and the Lean 4 toolchain(s) required by your target.
+
+```sh
+uv sync --frozen
+cargo build --locked -p diffo-cli
+```
+
+The CLI binary is built at `target/debug/diffo`.
+
+### 2. Onboard a Project
+
+Diffo supports two standardized workflows (see [docs/onboarding.md](docs/onboarding.md) for the full guide):
+
+1. **Standard Target Onboarding** *(any language, signature, or stateful driver)*:
+   Create a `targets/<name>/` directory with `diffo.toml`, `compare.toml`, your original driver, Lean adapter, and input generator, then qualify and run:
+
+   ```sh
+   target/debug/diffo preflight --target targets/<name> --unit <unit> < targets/<name>/preflight.json
+   target/debug/diffo run --target targets/<name> --unit <unit> --mode random --count 10000 --output runs/<name>
+   target/debug/diffo report runs/<name>
+   ```
+
+2. **Automatic Fast-Path** *(for projects matching one of the 8 built-in ABIs on Linux with Bubblewrap + Codex)*:
+
+   ```sh
+   target/debug/diffo prepare ./your-project --auto --output ready
+   target/debug/diffo start ready --output run --seed 1729 --count 248
+   ```
+
+   See [docs/cli.md](docs/cli.md) for the supported ABI table and options.
+
+## Repository Layout
+
+```text
+crates/
+  diffo-core/             Message codec, worker supervisor, classifier, shrinker, checks
+  diffo-fuzz/             LibAFL coverage-guided fuzzer integration
+  diffo-cli/              The `diffo` command-line tool
+  diffo-target-coverage/  Lean edge-coverage instrumentation helper (Linux fuzz mode)
+py/diffo_hypothesis/      Python/Hypothesis generator helper library
+lean/                     Lean 4 wire codec (`Diffo`) and metatheory helpers
+agents/                   Auto-prepare discovery, build, and qualification scripts
+targets/                  Reference target configurations (heapsort, text-greeting, pyform-range, ...)
+docs/                     Onboarding guide, CLI reference, method overview, and trophy ledger
+```
+
+## Documentation
+
+- [Onboarding Guide](docs/onboarding.md) — standardized step-by-step guide to connect a fresh project.
+- [CLI Reference (`prepare` / `start`)](docs/cli.md) — automatic ABI discovery, timeouts, and exit codes.
+- [Method Overview](docs/method/0-overview.md) — pairing, harness construction, differential PBT, and explanation.
+- [System Design](docs/system-design.md) — wire protocol, architecture, and trust boundaries.
+- [Trophies](docs/trophies/README.md) — confirmed errors, upstream reports, and fix status.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

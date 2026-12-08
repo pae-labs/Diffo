@@ -1,0 +1,15 @@
+[package]
+name = "diffo-target-coverage"
+version = "0.1.0"
+edition = "2024"
+license-file = "../../LICENSE"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+libafl_targets = { version = "=0.15.4", default-features = false, features = ["sancov_pcguard_edges", "pointer_maps"] }
+libc = "0.2"
+
+[profile.release]
+panic = "abort"

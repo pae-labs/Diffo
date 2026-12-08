@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["crates/diffo-core", "crates/diffo-fuzz", "crates/diffo-cli"]
+exclude = ["crates/diffo-target-coverage", "crates/diffo-input-coverage"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSE"
+repository = "https://github.com/pae-labs/Diffo"
+readme = "README.md"
+
+[workspace.dependencies]
+diffo-core = { path = "crates/diffo-core" }
+diffo-fuzz = { path = "crates/diffo-fuzz" }
+# Pinned: 0.16 needs rustc 1.93.1; this workspace builds on 1.92.
+libafl = { version = "=0.15.4", features = ["prelude"] }

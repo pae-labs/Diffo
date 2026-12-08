@@ -1,0 +1,48 @@
+package main
+
+import (
+    "bufio"
+    "bytes"
+    "fmt"
+    "os"
+    "strconv"
+)
+
+var endpoint func([]uint32, uint32) $result = $endpoint
+var probes = []struct{ xs []uint32; key uint32 }{$probes}
+
+func main() {
+    out := bufio.NewWriter(os.Stdout)
+    if len(os.Args) == 2 && os.Args[1] == "--direct" {
+        for _, p := range probes { fmt.Fprintln(out, endpoint(p.xs, p.key)) }
+        if err := out.Flush(); err != nil { panic(err) }
+        return
+    }
+    input := bufio.NewScanner(os.Stdin)
+    for input.Scan() {
+        line := input.Bytes()
+        if len(line) < 3 || line[1] != ' ' { panic("invalid word request") }
+        fields := line[2:]
+        var words [17]uint32
+        n := 0
+        for {
+            field, rest, more := bytes.Cut(fields, []byte{' '})
+            value, err := strconv.ParseUint(string(field), 10, 32)
+            if err != nil || n >= len(words) { panic("invalid word request") }
+            words[n] = uint32(value)
+            n++
+            if !more { break }
+            fields = rest
+        }
+        switch line[0] {
+        case 'r': fmt.Fprintln(out, endpoint(words[1:n:n], words[0]))
+        case 'e':
+            fmt.Fprint(out, words[0])
+            for _, x := range words[1:n] { fmt.Fprint(out, " ", x) }
+            fmt.Fprintln(out)
+        default: panic("invalid word request")
+        }
+        if err := out.Flush(); err != nil { panic(err) }
+    }
+    if err := input.Err(); err != nil { panic(err) }
+}

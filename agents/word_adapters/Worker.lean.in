@@ -1,0 +1,31 @@
+import Subject
+
+private def endpoint : List UInt32 → UInt32 → UInt32 := $endpoint
+private def probes : List (List UInt32 × UInt32) := [$probes]
+
+private def parseWord (s : String) : Option UInt32 := do
+  let n ← s.toNat?
+  guard (n < 4294967296)
+  return UInt32.ofNat n
+
+def main (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for (xs, key) in probes do
+      out.putStrLn (toString (endpoint xs key))
+    out.flush
+    return
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let op :: ks :: fields := (line.dropRight 1).splitOn " " | throw <| IO.userError "invalid request"
+    if fields.length > 16 then throw <| IO.userError "too many words"
+    let some key := parseWord ks | throw <| IO.userError "invalid key"
+    let some xs := fields.mapM parseWord | throw <| IO.userError "invalid word"
+    match op with
+    | "r" => out.putStrLn (toString (endpoint xs key))
+    | "e" => out.putStrLn (String.intercalate " " ((key :: xs).map toString))
+    | _ => throw <| IO.userError "invalid operation"
+    out.flush

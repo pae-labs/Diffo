@@ -1,0 +1,23 @@
+import Subject
+
+$profile
+
+def main (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for p in probes do
+      out.putStrLn (observe p)
+    out.flush
+    return
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let op :: fields := (line.dropEnd 1).copy.splitOn " " | throw <| IO.userError "invalid request"
+    let some p := parseInput fields | throw <| IO.userError "invalid numeric arguments"
+    match op with
+    | "e" => out.putStrLn (echoInput p)
+    | "r" => out.putStrLn (observe p)
+    | _ => throw <| IO.userError "invalid operation"
+    out.flush

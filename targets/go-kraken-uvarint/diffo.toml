@@ -1,0 +1,21 @@
+[original]
+repo = "https://github.com/golang/go.git"
+commit = "4e8c85f5319d999bfd7617fdc191631e5634e3c5"
+tag = "go1.26.10"
+image = "golang:1.26.10@sha256:670bb5aa5349ae03b8516764718486f4f16399134bdc9acd0c46a23f043ab05c"
+run = [".lake/go-worker"]
+
+[lean]
+repo = "https://github.com/syjn99/go-kraken.git"
+commit = "34c6cd8cc9f1beee2c7ad5340fba04bb90ea932a"
+toolchain = "leanprover/lean4:nightly-2026-09-21"
+run = ["env", "LEAN_PATH=.lake", "lean", "+leanprover/lean4:nightly-2026-09-21", "--run", "Worker.lean"]
+coverage_run = [".lake/coverage-worker"]
+
+[generators]
+primary = ["python3", "-IB", "generator.py"]
+
+[[unit]]
+name = "uvarint"
+# Traceability only; two numerical API outputs do not establish a machine-state theorem.
+theorem = "Uvarint.Amd64.Decode.result"

@@ -1,0 +1,23 @@
+[package]
+name = "diffo-cli"
+description = "Command-line tool for differential testing of executable Lean 4 models against original programs"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[[bin]]
+name = "diffo"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+diffo-core.workspace = true
+diffo-fuzz.workspace = true
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["raw_value"] }
+
+[dev-dependencies]
+flate2 = "1.0.35"
+tempfile = "3"

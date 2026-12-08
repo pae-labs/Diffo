@@ -1,0 +1,53 @@
+#include <float.h>
+#include <inttypes.h>
+#include <limits.h>
+#include <stdio.h>
+#include <string.h>
+#include "csrc/$header"
+
+_Static_assert(sizeof(double) == sizeof(uint64_t) && FLT_RADIX == 2 && DBL_MANT_DIG == 53 &&
+               DBL_MIN_EXP == -1021 && DBL_MAX_EXP == 1024 && INT_MAX == 2147483647,
+               "expected IEEE binary64 and 32-bit int");
+_Static_assert($capacity_macro == $capacity, "capacity disagrees with pinned header");
+#define MAX_BITS UINT64_C(0x7fefffffffffffff)
+
+static int observe(uint64_t bits) {
+    double x;
+    memcpy(&x, &bits, sizeof(x));
+    char digits[$capacity_macro];
+    memset(digits, 0xff, sizeof(digits));
+    int decpt = 0;
+    int length = $endpoint(x, digits, &decpt);
+    char *end = memchr(digits, '\0', sizeof(digits));
+    if (!end) return 0;
+    for (char *p = digits; p != end; ++p) if (*p < '0' || *p > '9') return 0;
+    return printf("%d %s %d\n", length, digits, decpt) >= 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "--direct") == 0) {
+        const uint64_t samples[] = {$probes};
+        for (size_t i = 0; i < sizeof(samples)/sizeof(samples[0]); ++i)
+            if (!observe(samples[i])) return 1;
+        return 0;
+    }
+    if (argc != 1) return 1;
+    int op;
+    while ((op = getchar()) != EOF) {
+        if ((op != 'e' && op != 'r') || getchar() != ' ') return 1;
+        int ch = getchar();
+        if (ch < '1' || ch > '9') return 1;
+        uint64_t bits = 0;
+        do {
+            unsigned digit = (unsigned)(ch - '0');
+            if (bits > (MAX_BITS - digit) / 10) return 1;
+            bits = bits * 10 + digit;
+            ch = getchar();
+        } while ('0' <= ch && ch <= '9');
+        if (ch != '\n') return 1;
+        if (op == 'e') { if (printf("%" PRIu64 "\n", bits) < 0) return 1; }
+        else if (!observe(bits)) return 1;
+        if (fflush(stdout) != 0) return 1;
+    }
+    return ferror(stdin) != 0;
+}

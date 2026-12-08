@@ -1,0 +1,57 @@
+# A fixed Base operation, selected from Diffo's public integer arithmetic allowlist.
+const operation = Base.$endpoint
+
+function observe(a::Int8, b::Int8)
+    value = try
+        operation(a, b)
+    catch err
+        if err isa Union{OverflowError,DivideError,DomainError,InexactError}
+            return "!" * string(nameof(typeof(err)))
+        end
+        rethrow()
+    end
+    return string(value::Int8)
+end
+
+function int8field(s)
+    ncodeunits(s) <= 4 || error("expected Int8")
+    n = parse(Int8, s)
+    string(n) == s || error("noncanonical Int8")
+    return n
+end
+
+function main()
+    if ARGS == ["--dispatch"]
+        m = which(operation, (Int8, Int8))
+        file, line = Base.functionloc(m)
+        share = realpath(joinpath(Sys.BINDIR, Base.DATAROOTDIR, "julia"))
+        for field in (VERSION, Base.GIT_VERSION_INFO.commit, m.module, m.name,
+                      relpath(realpath(file), share), line)
+            println(field)
+        end
+    elseif ARGS == ["--direct"]
+        for (a, b) in Tuple{Int8,Int8}[$probes]
+            println(observe(a, b))
+        end
+    elseif isempty(ARGS)
+        for line in eachline(stdin; keep=true)
+            endswith(line, '\n') || error("expected LF-terminated frame")
+            fields = split(chop(line), ' '; keepempty=true)
+            length(fields) == 3 || error("expected opcode and Int8 pair")
+            op, x, y = fields
+            a, b = int8field(x), int8field(y)
+            if op == "e"
+                println(a, ' ', b)
+            elseif op == "r"
+                println(observe(a, b))
+            else
+                error("unknown operation")
+            end
+            flush(stdout)
+        end
+    else
+        error("invalid worker arguments")
+    end
+end
+
+main()

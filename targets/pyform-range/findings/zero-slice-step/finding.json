@@ -1,0 +1,19 @@
+{
+  "theorem": "PyLean.RangeSlice.rangeSliceSeq_proven",
+  "cell": "accepted_excluded",
+  "q_row": "excluded",
+  "kind": "spec_excludes_input",
+  "input": {"record": {"a": {"int": "0"}, "b": {"int": "0"}, "s": {"none": null}, "u": {"none": null}, "v": {"none": null}, "t": {"int": "0"}}},
+  "original": {"error": "ValueError: slice step cannot be zero"},
+  "lean": {"rejected": "precondition"},
+  "unguarded_model": {"error": "ValueError: slice step cannot be zero"},
+  "comparison_rule": null,
+  "reason": "RangeSliceSeq requires a nonzero effective slice step. CPython produces the documented error. The companion SliceErrors theorem covers that error; neither the port nor CPython has been shown wrong.",
+  "restriction_state": {"integer_bits": true, "range_step_nonzero": true, "slice_step_nonzero": false},
+  "active_budget": {"integer_bits": 256},
+  "active_documented_restrictions": [],
+  "occurrences_including_seeds": {"primary": 11833, "independent": 14543},
+  "cpython_commit": "5e58eaad7c58df58dfa8ea549c87996e01dd1077",
+  "formalization_commit": "6eaf6979bc96a9041346dcc8f6c982a5669c6ba0",
+  "runner_revision": "24fc2f25d4a234452453007051139c7fb23c2e18"
+}

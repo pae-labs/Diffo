@@ -1,0 +1,59 @@
+import $module
+import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Data.List.Lex
+import Mathlib.Data.Multiset.Sort
+import Lean.Data.Json
+
+namespace DiffoCycleDriver
+open Lean
+
+private def encode {n : Nat} (r : $row_type (Fin n)) : List Nat :=
+  let header : List Nat := match r with
+    | $tt_ctor k _ g => [0, k.val, g.val]
+    | $tc_ctor k _ l _ => [1, k.val, l.val]
+  let pairs := ($terms r).mergeSort (fun a b =>
+    decide (a.1 < b.1 ∨ a.1 = b.1 ∧ a.2 ≤ b.2))
+  header ++ pairs.flatMap (fun (a, b) => [a.val, b.val])
+
+private def observe (p : Array Int) : Except String (List (List Nat)) := do
+  unless [2, 4, 6, 8].contains p.size do throw "invalid cycle length"
+  for (x, i) in p.toList.zipIdx do
+    unless (if i % 2 == 0 then 1 ≤ x && x ≤ 8 else -8 ≤ x && x ≤ 0) do
+      throw "cycle position outside bounds"
+  let creases : Finset (Fin p.size) := Finset.univ
+  let pos : Fin p.size → ℚ := fun k => (p[k.val]'k.isLt : Int)
+  if hc : 2 ≤ creases.card then
+    if hz : ∀ k : Fin p.size,
+        (pos ($prv creases k) < pos k ∧ pos ($nxt creases k) < pos k) ∨
+        (pos k < pos ($prv creases k) ∧ pos k < pos ($nxt creases k)) then
+      let w : $receiver (Fin p.size) ℚ := {
+        $carrier_field := creases
+        $position_field := pos
+        $cardinality_field := hc
+        $zig_field := fun k _ => hz k }
+      return (($endpoint w).val.map encode).sort
+    else throw "cycle is not strictly alternating"
+  else throw "too few distinct creases"
+
+private def emit (out : IO.FS.Stream) (p : Array Int) : IO Unit := do
+  let rows ← IO.ofExcept (observe p)
+  out.putStrLn (toJson rows).compress
+  out.flush
+
+def run (args : List String) : IO Unit := do
+  let out ← IO.getStdout
+  if args == ["--direct"] then
+    for p in ([$probes] : List (Array Int)) do emit out p
+    return
+  unless args.isEmpty do throw <| IO.userError "invalid worker arguments"
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    unless line.endsWith "\n" do throw <| IO.userError "unterminated request"
+    let json ← IO.ofExcept (Json.parse line)
+    emit out (← IO.ofExcept (fromJson? json))
+
+end DiffoCycleDriver
+
+def main := DiffoCycleDriver.run
