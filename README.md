@@ -19,7 +19,7 @@ Install the bundled [Diffo agent skill](skills/diffo/SKILL.md) so your coding ag
 ```sh
 npx skills add pae-labs/Diffo
 # or via skillshub (https://github.com/EYH0602/skillshub):
-skillshub add https://github.com/pae-labs/Diffo/tree/main/skills/diffo
+skillshub add pae-labs/Diffo
 ```
 
 ### 1. Build `diffo`
