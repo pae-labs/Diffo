@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-[Beneficial-AI-Foundation/LeanPi](https://github.com/Beneficial-AI-Foundation/LeanPi) is a Lean model and reimplementation of the Pi coding agent (`@earendil-works/pi-coding-agent`). Diffo ran 75 functions of the two sides on the same inputs. Thirty-seven agreed on every input. The other 38 differed on 17,753 inputs. We reproduced all 38 without the generator and the classifier of Diffo, on the unmodified original and the unmodified model. Thirty-three units (15,865 inputs) are errors of the model, from 29 causes (four causes affect two units each and 25 affect one unit), and one unit (`OAuth.accountId`, 127 inputs) is an error of the original (`@earendil-works/pi-coding-agent` 1.5.2 decodes Base64URL JWT payloads with `atob` in Latin-1 instead of UTF-8 per RFC 7519). Of the remaining four differing units, `Tui.themeNames` (208 inputs) is a documented locale-collation difference, and three units (1,553 inputs — `Tui.styled`, `PackageSource.validPart`, and `Rpc.Runtime.stats`) come from our harness and are not counted as errors. The 29 model errors were reported as [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33).
+[Beneficial-AI-Foundation/LeanPi](https://github.com/Beneficial-AI-Foundation/LeanPi) is a Lean model and reimplementation of the Pi coding agent (`@earendil-works/pi-coding-agent`). Diffo ran 75 functions of the two sides on the same inputs. Thirty-seven agreed on every input. The other 38 differed on 17,753 inputs. We reproduced all 38 without the generator and the classifier of Diffo, on the unmodified original and the unmodified model. Thirty-three units (15,865 inputs) are errors of the model, from 29 causes (four causes affect two units each and 25 affect one unit), and one unit (`OAuth.accountId`, 127 inputs) is an error of the original (`@earendil-works/pi-coding-agent` 1.5.2 decodes Base64URL JWT payloads with `atob` in Latin-1 instead of UTF-8 per RFC 7519). Of the remaining four differing units, `Tui.themeNames` (208 inputs) is a documented locale-collation difference, and three units (1,553 inputs — `Tui.styled`, `PackageSource.validPart`, and `Rpc.Runtime.stats`) come from our harness and are not counted as errors. The 29 model errors were reported as [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33), and the 1 original error in Pi was reported as [pi #12912](https://github.com/earendil-works/pi/issues/12912).
 
 | # | Where | Function | Wrong inputs | Example | Pi 1.5.2 | Model |
 |---|---|---|---|---|---|---|
@@ -142,8 +142,9 @@ lean:     {"error":"SessionParseError: Empty session"}
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
 | 1 to 25, 27 to 30 | The 29 errors in the Lean model across 33 units | [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33) | 2026-12-07 | Awaiting maintainer feedback |
+| 26 | Base64URL UTF-8 JWT decoding in `decodeJwt` (`getAccountId`) and `extractAccountId` in Pi | [pi #12912](https://github.com/earendil-works/pi/issues/12912) | 2026-12-08 | Awaiting maintainer feedback |
 
-Error 26 (`OAuth.accountId` / `getAccountId` in `@earendil-works/pi-coding-agent` 1.5.2) is in the published npm tarball, which names no public issue tracker, and is documented above and listed under `Not reported` in [`docs/trophies/README.md`](README.md#not-reported).
+On `earendil-works/pi` `main` (`67ebaa9`, `@earendil-works/pi-ai` `1.8.0`), both `decodeJwt` (`packages/ai/src/auth/oauth/openai-codex.ts:99-109`, called by `getAccountId` at line 311) and `extractAccountId` (`packages/ai/src/api/openai-codex-responses.ts:1647-1658`) still call raw `atob(...)` on the Base64URL JWT payload. Per `earendil-works/pi/CONTRIBUTING.md`, issues from new contributors are auto-closed with label `untriaged` by a bot and reviewed daily by maintainers (`lgtmi` / `lgtm`).
 
 ## Appendix: Reproduction
 

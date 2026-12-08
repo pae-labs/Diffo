@@ -4,12 +4,12 @@ Errors that Diffo found in other projects. Each project has its own document wit
 
 ## How many errors we found
 
-On 2026-12-07 we count 148 errors in 19 projects: 94 in 11 projects from [`julia-in-lean`](julia-in-lean.md) and the hand-picked batch of 13 models, and 54 in 8 projects from the sample of 20 models. 138 of the 148 are in a Lean model and 10 in the original program. Three of the 148 were known before we found them, so 145 are new. We reported 131 of the 145 in the 34 issues [below](#reported), decided not to report 12 helper errors of elk-lean, cannot open an issue on `verified-fips-in-rust` because its repository is archived, and have not reported the 1 error in `@earendil-works/pi-coding-agent` 1.5.2 ([below](#not-reported)).
+On 2026-12-08 we count 148 errors in 19 projects: 94 in 11 projects from [`julia-in-lean`](julia-in-lean.md) and the hand-picked batch of 13 models, and 54 in 8 projects from the sample of 20 models. 138 of the 148 are in a Lean model and 10 in the original program. Three of the 148 were known before we found them, so 145 are new. We reported 144 of the 145 in the 36 issues [below](#reported), and cannot open an issue for the remaining 1 on `verified-fips-in-rust` because its repository is archived ([below](#not-reported)).
 
 | Project | Errors | In the model | In the original | Known before | Reported | Not reported |
 |---|---:|---:|---:|---:|---:|---:|
-| [elk-lean](elk-lean.md) | 31 | 29 | 2 | 0 | 19 | 12 |
-| [leanpi](leanpi.md) | 30 | 29 | 1 | 0 | 29 | 1 |
+| [elk-lean](elk-lean.md) | 31 | 29 | 2 | 0 | 31 | 0 |
+| [leanpi](leanpi.md) | 30 | 29 | 1 | 0 | 30 | 0 |
 | [lean-jinja2](lean-jinja2.md) | 23 | 22 | 1 | 1 | 22 | 0 |
 | [time](time.md) | 11 | 11 | 0 | 0 | 11 | 0 |
 | [lean4-partax](lean4-partax.md) | 9 | 9 | 0 | 0 | 9 | 0 |
@@ -27,17 +27,17 @@ On 2026-12-07 we count 148 errors in 19 projects: 94 in 11 projects from [`julia
 | [leanin](leanin.md) | 1 | 1 | 0 | 0 | 1 | 0 |
 | [lzstring-lean](lzstring-lean.md) | 1 | 1 | 0 | 0 | 1 | 0 |
 | [verified-fips-in-rust](verified-fips-in-rust.md) | 1 | 0 | 1 | 0 | 0 | 1 |
-| All | 148 | 138 | 10 | 3 | 131 | 14 |
+| All | 148 | 138 | 10 | 3 | 144 | 1 |
 
 The 10 errors in an original are in Eclipse ELK (2), Jinja2 (1), the Rust code of FalkorDB (3), Haskell `cborg` (2), the Rust SHA-1 of `verified-fips-in-rust` (1) and `getAccountId` in `@earendil-works/pi-coding-agent` 1.5.2 paired with `LeanPi` (1).
 
-This is how the 131 reported errors stand:
+This is how the 144 reported errors stand:
 
 | Wrong side | Reported | Fixed | Confirmed, not fixed | Awaiting maintainer feedback |
 |---|---:|---:|---:|---:|
-| Model | 125 | 25 | 1 | 99 |
-| Original | 6 | 0 | 2 | 4 |
-| All | 131 | 25 | 3 | 103 |
+| Model | 137 | 25 | 1 | 111 |
+| Original | 7 | 0 | 2 | 5 |
+| All | 144 | 25 | 3 | 116 |
 
 The 25 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models and 16 of the 17 that we reported to elk-lean. The three confirmed ones are the two in ELK, whose fixes are not merged yet, and the label without a text in elk-lean, which its author keeps for now.
 
@@ -47,7 +47,7 @@ The count grew in three steps. The first pass on `julia-in-lean` and the hand-pi
 
 These rules decide what the numbers above contain. When a status in the table [below](#reported) changes, update the numbers above in the same change.
 
-- **One error is one cause.** Each project's document numbers its errors by cause. One issue can report several of them: LeanPi #33 reports 29 and lean-jinja2 #2 reports 21. Give the number of errors and the number of issues together, for example 131 errors in 34 issues.
+- **One error is one cause.** Each project's document numbers its errors by cause. One issue can report several of them: LeanPi #33 reports 29 and lean-jinja2 #2 reports 21. Give the number of errors and the number of issues together, for example 144 errors in 36 issues.
 - **Errors of a model are the main result.** Diffo checks whether a Lean model gives the answers of the program it describes, so every error of a model is an error of the formalization. Errors of the original are counted apart. They show that the original can be the wrong side too, which is why a person decides the wrong side of each difference.
 - **Known errors are not new.** They are listed under [Known before we found them](#known-before-we-found-them) and left out of the 145.
 - **An error counts when its pass found it.** That is a difference in a run, or a mistake that we found by reading the code while we wrote the tests of that pass. Numbers 3 and 4 in [python-formalization](python-formalization.md) count for the second reason. Errors that a later step found while writing or testing a fix are reported with the others but not counted. P8 to P12 in [time](time.md) are of this kind, and the run hid two of them behind P1.
@@ -57,7 +57,7 @@ These rules decide what the numbers above contain. When a status in the table [b
 
 ## Reported
 
-Last checked on 2026-12-07: of the 34 issues, six are fixed: the four in elk-lean, python-formalization #16 and FalkorDB #4162. The three in ELK are confirmed, with pull requests by the maintainer that are not merged yet. The other 25 are open without an answer, including the seven filed on 2026-12-07 for the sample of 20 models.
+Last checked on 2026-12-08: of the 36 issues, six are fixed: the four in elk-lean, python-formalization #16 and FalkorDB #4162. The three in ELK are confirmed, with pull requests by the maintainer that are not merged yet. The other 27 await maintainer feedback (including the seven filed on 2026-12-07 for the sample of 20 models, plus elk-lean #5 and pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review).
 
 | Project | Wrong side | Error | Issue | Reported | Status |
 |---|---|---|---|---|---|
@@ -95,6 +95,8 @@ Last checked on 2026-12-07: of the 34 issues, six are fixed: the four in elk-lea
 | [go-mcts](go-mcts.md) | model | `Go.allPoints` enumerates columns before rows, transposing `Go.key` | [go-mcts #2](https://github.com/amanmprojects/go-mcts/issues/2) | 2026-12-07 | Awaiting maintainer feedback |
 | [tensor-sieve](tensor-sieve.md) | model | Factor order, composite moduli in `isEllipticNonsingular` and extra checks in `MultiplicityWitness.isValid`, three errors | [tensor-sieve #1](https://github.com/ryanncode/tensor-sieve/issues/1) | 2026-12-07 | Awaiting maintainer feedback |
 | [lean4-partax](lean4-partax.md) | model | Combinator state, lookahead restore, backtracking, escapes and comments against Lean 4.3.0, nine errors | [lean4-partax #2](https://github.com/tydeu/lean4-partax/issues/2) | 2026-12-07 | Awaiting maintainer feedback |
+| [elk-lean](elk-lean.md) | model | Helper functions, 12 errors | [elk-lean #5](https://github.com/openedges/elk-lean/issues/5) | 2026-12-08 | Awaiting maintainer feedback |
+| [leanpi](leanpi.md) | original | Base64URL UTF-8 JWT decoding in `decodeJwt` (`getAccountId`) and `extractAccountId` | [pi #12912](https://github.com/earendil-works/pi/issues/12912) | 2026-12-08 | Awaiting maintainer feedback |
 
 The status is one of these:
 
@@ -115,8 +117,6 @@ grep -o '^| \[.*' docs/trophies/README.md | grep -oE 'https://github.com/[^)]+/i
 
 | Project | What is left | Why |
 |---|---|---|
-| [elk-lean](elk-lean.md) | 12 errors in helper functions | We know of no layout that changes because of them. We decided on 2026-12-04 not to report them. All 12 are still in elk-lean at `0cfcf45` |
-| [leanpi](leanpi.md) | 1 error in the original (`OAuth.accountId` / `getAccountId` in `@earendil-works/pi-coding-agent` 1.5.2 decodes Base64URL JWT payloads with `atob` in Latin-1 instead of UTF-8) | `@earendil-works/pi-coding-agent` 1.5.2 was fetched as an npm tarball without a public issue tracker; noted in [leanpi](leanpi.md) while the 29 model errors were reported in [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33) |
 | [verified-fips-in-rust](verified-fips-in-rust.md) | 1 error in the original (SHA-1 digest of every message with a block, wrong in the Rust code across 4 units) | Found on 2026-12-06 and reproduced without Diffo; `atlas-ignota/verified-fips-in-rust` is archived and read-only on GitHub, so no issue can be opened there |
 
 ## Known before we found them
