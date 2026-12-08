@@ -79,7 +79,7 @@ lean:     {"ok":{"tuple":[{"int":"1"}]}}
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Awaiting maintainer feedback |
+| 1 | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Confirmed by a maintainer on 2026-12-08 ("Real model bug"). Queued as roadmap item M2, not fixed yet |
 
 ## Appendix: Reproduction
 

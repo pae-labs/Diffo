@@ -35,11 +35,11 @@ This is how the 144 reported errors stand:
 
 | Wrong side | Reported | Fixed | Confirmed, not fixed | Awaiting maintainer feedback |
 |---|---:|---:|---:|---:|
-| Model | 137 | 25 | 1 | 111 |
+| Model | 137 | 25 | 2 | 110 |
 | Original | 7 | 0 | 2 | 5 |
-| All | 144 | 25 | 3 | 116 |
+| All | 144 | 25 | 4 | 115 |
 
-The 25 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models and 16 of the 17 that we reported to elk-lean. The three confirmed ones are the two in ELK, whose fixes are not merged yet, and the label without a text in elk-lean, which its author keeps for now.
+The 25 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models and 16 of the 17 that we reported to elk-lean. The four confirmed ones are the two in ELK, whose fixes are not merged yet, the label without a text in elk-lean, which its author keeps for now, and `Multi.park` in leanin, which its maintainer queued for a fix.
 
 The count grew in three steps. The first pass on `julia-in-lean` and the hand-picked batch of 13 models found 87 errors, and we reported them on 2026-12-03. On 2026-12-05 a second pass tested the pairs of functions that the first one had missed in time and raft-lean-squad; it found seven more errors, all in `parse` of time, and none in raft-lean-squad. On 2026-12-06 the sample of 20 models connected 16 repositories and found 54 errors across 8 projects (71 of 655 tested function pairs): 52 in the model across 7 projects and 2 in an original (`verified-fips-in-rust` and `@earendil-works/pi-coding-agent` 1.5.2).
 
@@ -57,7 +57,7 @@ These rules decide what the numbers above contain. When a status in the table [b
 
 ## Reported
 
-Last checked on 2026-12-08: of the 36 issues, six are fixed: the four in elk-lean, python-formalization #16 and FalkorDB #4162. The three in ELK are confirmed, with pull requests by the maintainer that are not merged yet. The other 27 await maintainer feedback (including the seven filed on 2026-12-07 for the sample of 20 models, plus elk-lean #5 and pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review).
+Last checked on 2026-12-08: of the 36 issues, six are fixed: the four in elk-lean, python-formalization #16 and FalkorDB #4162. Four are confirmed: the three in ELK, with pull requests by the maintainer that are not merged yet, and leanin #66, which a maintainer called a real model bug and queued as roadmap item M2. The other 26 await maintainer feedback (including six of the seven filed on 2026-12-07 for the sample of 20 models, plus elk-lean #5 and pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review).
 
 | Project | Wrong side | Error | Issue | Reported | Status |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ Last checked on 2026-12-08: of the 36 issues, six are fixed: the four in elk-lea
 | [lean-multipart](lean-multipart.md) | model | Empty pieces of data | [lean-multipart #1](https://github.com/NitheeshWorks/lean-multipart/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
 | [lzstring-lean](lzstring-lean.md) | model | A space in place of `+` | [lzstring-lean #1](https://github.com/abreheret/lzstring-lean/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
 | [term-rewriting-lean](term-rewriting-lean.md) | model | White space in names, and output of problems, three errors | [term-rewriting-lean #2](https://github.com/NotBad4U/term-rewriting-lean/issues/2) | 2026-12-03 | Awaiting maintainer feedback |
-| [leanin](leanin.md) | model | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Awaiting maintainer feedback |
+| [leanin](leanin.md) | model | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Confirmed. Queued as roadmap item M2 |
 | [leanpi](leanpi.md) | model | Session state, guards, prompt/CLI tools, TUI rendering and rounding, 29 errors | [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33) | 2026-12-07 | Awaiting maintainer feedback |
 | [deepseek-harness-proof](deepseek-harness-proof.md) | model | `childNotice`, `AwaitWindow.submitLive`, `streamBuffer`/`committedCalls`, `byteWindow` and `cards`, five errors | [deepseek-harness-proof #3](https://github.com/Catenaris-Labs/deepseek-harness-proof/issues/3) | 2026-12-07 | Awaiting maintainer feedback |
 | [fn](fn.md) | model | Loop ticks, zero-trip `while` variant, fuel vs. bounds order and `Tuple`/`Proj` traps, four errors | [FN #1](https://github.com/yaojunhe123/FN/issues/1) | 2026-12-07 | Awaiting maintainer feedback |
