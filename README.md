@@ -12,6 +12,16 @@ Diffo runs an original program (in C, Go, Haskell, Java, JavaScript, Julia, Pyth
 
 ## Quick Start
 
+### Agent Skill (One-Click Launch)
+
+Install the bundled [Diffo agent skill](skills/diffo/SKILL.md) so your coding agent can build `diffo`, onboard a target, and launch differential testing automatically:
+
+```sh
+npx skills add pae-labs/Diffo
+# or via skillshub (https://github.com/EYH0602/skillshub):
+skillshub add pae-labs/Diffo
+```
+
 ### 1. Build `diffo`
 
 Requires Rust (`cargo`), Python 3.12+ with [`uv`](https://docs.astral.sh/uv/), and the Lean 4 toolchain(s) required by your target.
@@ -56,6 +66,7 @@ crates/
 py/diffo_hypothesis/      Python/Hypothesis generator helper library
 lean/                     Lean 4 wire codec (`Diffo`) and metatheory helpers
 agents/                   Auto-prepare discovery, build, and qualification scripts
+skills/diffo/             Agent skill for one-click onboarding and launching Diffo
 targets/                  Reference target configurations (heapsort, text-greeting, pyform-range, ...)
 docs/                     Onboarding guide, CLI reference, method overview, and trophy ledger
 ```
