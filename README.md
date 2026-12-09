@@ -8,7 +8,7 @@ Diffo runs an original program (in C, Go, Haskell, Java, JavaScript, Julia, Pyth
 
 - **Language-agnostic engine** (`diffo-core`, `diffo-fuzz`, `diffo-cli`): communicates with workers over a strict tagged-JSON line protocol (JSONL), supporting both random property-based testing (with automatic shrinking) and LibAFL coverage-guided fuzzing.
 - **Built-in harness qualification**: `preflight`, `check-driver`, `check-adapter` (codec round-trip, determinism, upstream examples, planted mutants), `check-restrictions`, and `check-input-types`.
-- **Real-world results**: **148 confirmed errors across 19 projects** (138 in Lean models, 10 in original programs; 144 reported in 36 issues, 25 fixed, 3 confirmed). See [docs/trophies/README.md](docs/trophies/README.md).
+- **Real-world results**: **148 confirmed errors across 19 projects** (138 in Lean models, 10 in original programs; 144 reported in 36 issues, 37 fixed, 4 confirmed). See [docs/trophies/README.md](docs/trophies/README.md).
 
 ## Quick Start
 
