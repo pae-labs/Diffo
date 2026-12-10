@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you find this work useful, please cite us as below."
+title: "Diffo: Differential Auditing of Formalizations of Code"
+type: software
+authors:
+  - given-names: Yifeng
+    family-names: He
+  - given-names: Yinzhe
+    family-names: Zhao
+  - given-names: Hao
+    family-names: Chen
+repository-code: "https://github.com/pae-labs/Diffo"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "Diffo: Differential Auditing of Formalizations of Code"
+  authors:
+    - given-names: Yifeng
+      family-names: He
+    - given-names: Yinzhe
+      family-names: Zhao
+    - given-names: Hao
+      family-names: Chen
+  year: 2026
+  status: preprint
+  url: "https://arxiv.org/abs/2612.15219"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.15219"
+      description: "arXiv eprint (primary class cs.SE)"

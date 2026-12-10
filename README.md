@@ -79,6 +79,22 @@ docs/                     Onboarding guide, CLI reference, method overview, and 
 - [System Design](docs/system-design.md) — wire protocol, architecture, and trust boundaries.
 - [Trophies](docs/trophies/README.md) — confirmed errors, upstream reports, and fix status.
 
+## Citation
+
+If you find this work useful, please cite us as:
+
+```bibtex
+@misc{he2026diffodifferentialauditingformalizations,
+      title={Diffo: Differential Auditing of Formalizations of Code},
+      author={Yifeng He and Yinzhe Zhao and Hao Chen},
+      year={2026},
+      eprint={2612.15219},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2612.15219},
+}
+```
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
