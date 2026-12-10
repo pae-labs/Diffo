@@ -1,5 +1,11 @@
 # Notes for agents working in this repository
 
+## Development
+
+- Use semantic commit messages for commit message and pr title.
+- Use feature branch and squash merge feature PRs.
+- Bump version (dependes on the current standing, major, minor, or patch) only with functional code changes.
+
 ## Trophies
 
 A trophy is a confirmed error that Diffo found in another project. Every project with at least one gets its own document at `docs/trophies/<project>.md`, for example [`docs/trophies/julia-in-lean.md`](docs/trophies/julia-in-lean.md). When you confirm a new error, add it to that project's document, or create the document if there is none.
