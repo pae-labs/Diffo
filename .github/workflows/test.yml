@@ -1,4 +1,4 @@
-name: CI
+name: Test
 
 on:
   push:
@@ -7,14 +7,12 @@ on:
 
 jobs:
   rust:
-    name: Rust build & tests
+    name: Rust tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Build diffo-cli
-        run: cargo build --locked -p diffo-cli
       - name: Run diffo-core tests
         run: cargo test --locked -p diffo-core
       - name: Run diffo-cli tests

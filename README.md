@@ -1,5 +1,10 @@
 # Diffo
 
+[![Build](https://github.com/pae-labs/Diffo/actions/workflows/build.yml/badge.svg)](https://github.com/pae-labs/Diffo/actions/workflows/build.yml)
+[![Test](https://github.com/pae-labs/Diffo/actions/workflows/test.yml/badge.svg)](https://github.com/pae-labs/Diffo/actions/workflows/test.yml)
+[![Publish](https://github.com/pae-labs/Diffo/actions/workflows/release.yml/badge.svg)](https://github.com/pae-labs/Diffo/actions/workflows/release.yml)
+[![crates.io](https://img.shields.io/crates/v/diffo-cli.svg)](https://crates.io/crates/diffo-cli)
+
 Differential testing for executable Lean 4 models against the programs they describe.
 
 Diffo runs an original program (in C, Go, Haskell, Java, JavaScript, Julia, Python, Rust, etc.) and its executable Lean 4 model on the same generated inputs, classifies outcomes, shrinks discrepancies, and traces disagreements back to the Lean theorems.
