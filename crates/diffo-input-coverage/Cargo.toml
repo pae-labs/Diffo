@@ -3,6 +3,7 @@ name = "diffo-input-coverage"
 version = "0.1.0"
 edition = "2024"
 license-file = "../../LICENSE"
+publish = false
 
 [dependencies]
 flate2 = "1.0.35"

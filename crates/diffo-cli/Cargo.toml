@@ -3,7 +3,7 @@ name = "diffo-cli"
 description = "Command-line tool for differential testing of executable Lean 4 models against original programs"
 version.workspace = true
 edition.workspace = true
-license-file.workspace = true
+license.workspace = true
 repository.workspace = true
 readme.workspace = true
 

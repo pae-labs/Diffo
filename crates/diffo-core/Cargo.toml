@@ -3,7 +3,7 @@ name = "diffo-core"
 description = "Core protocol, worker supervisor, classifier, shrinker, and harness checks for Diffo"
 version.workspace = true
 edition.workspace = true
-license-file.workspace = true
+license.workspace = true
 repository.workspace = true
 
 [dependencies]

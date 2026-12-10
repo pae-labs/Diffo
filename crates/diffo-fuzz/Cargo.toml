@@ -3,7 +3,7 @@ name = "diffo-fuzz"
 description = "LibAFL coverage-guided fuzzing integration for Diffo"
 version.workspace = true
 edition.workspace = true
-license-file.workspace = true
+license.workspace = true
 repository.workspace = true
 
 [dependencies]
