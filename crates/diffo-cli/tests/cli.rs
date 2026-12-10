@@ -502,6 +502,39 @@ fn prepare_abi_requires_explicit_source_discovery_consent() {
     }
 }
 
+fn check_input_types(home: &Path) -> std::process::Output {
+    diffo()
+        .env("DIFFO_HOME", home)
+        .args(["check-input-types", "--independent", "a.toml", "--driver", "b.toml"])
+        .output()
+        .unwrap()
+}
+
+#[test]
+fn diffo_home_selects_the_checkout_whose_scripts_run() {
+    let home = TempDir::new().unwrap();
+    std::fs::create_dir(home.path().join("agents")).unwrap();
+    std::fs::write(
+        home.path().join("agents/input_types.py"),
+        "import sys\nprint(' '.join(sys.argv[1:]))\nsys.exit(7)\n",
+    )
+    .unwrap();
+    let result = check_input_types(home.path());
+    assert_eq!(result.status.code(), Some(7));
+    assert_eq!(
+        String::from_utf8(result.stdout).unwrap(),
+        "compare --independent a.toml --driver b.toml\n"
+    );
+}
+
+#[test]
+fn diffo_home_without_scripts_does_not_fall_back_to_the_build_checkout() {
+    let home = TempDir::new().unwrap();
+    let result = check_input_types(home.path());
+    assert_eq!(result.status.code(), Some(2));
+    assert!(String::from_utf8(result.stderr).unwrap().contains("is not a Diffo checkout"));
+}
+
 #[test]
 fn lean_coverage_requires_fuzz_mode() {
     let (target, temp) = FakeTarget::new();

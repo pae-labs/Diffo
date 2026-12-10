@@ -69,10 +69,11 @@ fn main() {
 }
 
 fn packet_tool(script: &str, args: impl IntoIterator<Item = std::ffi::OsString>) -> i32 {
-    // Run the trusted script paired with this build, never Python from the target.
-    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../agents")
-        .join(script);
+    // Run a trusted Diffo checkout's script, never Python from the target.
+    let path = match agents_script(script) {
+        Ok(path) => path,
+        Err(message) => return config_error(message),
+    };
     let mut command = Process::new("python3");
     command.args(["-E", "-s"]).arg(path).args(args);
     if matches!(script, "prepare.py" | "auto_prepare.py") {
@@ -91,6 +92,34 @@ fn packet_tool(script: &str, args: impl IntoIterator<Item = std::ffi::OsString>)
         Ok(status) => status.code().unwrap_or(1),
         Err(error) => config_error(format!("could not execute {script}: {error}")),
     }
+}
+
+/// `agents/<script>` in the Diffo checkout named by `DIFFO_HOME`, else in the
+/// checkout this binary was built in. A `diffo` installed from crates.io was
+/// built in no checkout, so it needs `DIFFO_HOME`.
+fn agents_script(script: &str) -> Result<PathBuf, String> {
+    let home = std::env::var_os("DIFFO_HOME").filter(|home| !home.is_empty());
+    let root = match &home {
+        Some(home) => absolute(Path::new(home)),
+        None => Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."),
+    };
+    let path = root.join("agents").join(script);
+    if path.is_file() {
+        return Ok(path);
+    }
+    Err(match home {
+        Some(_) => format!(
+            "DIFFO_HOME={} is not a Diffo checkout: {} is missing",
+            root.display(),
+            path.display()
+        ),
+        None => format!(
+            "agents/{script} not found: this diffo was not built in a Diffo checkout. \
+             Clone https://github.com/pae-labs/Diffo at tag v{}, run `uv sync --frozen` \
+             there, and set DIFFO_HOME to that directory",
+            env!("CARGO_PKG_VERSION")
+        ),
+    })
 }
 
 #[derive(Parser)]
@@ -115,7 +144,7 @@ enum Command {
         driver: PathBuf,
     },
     /// Build a qualified bundle from trusted local sources; choose --auto for recipe-free onboarding.
-    #[command(after_help = "Examples:\n  diffo prepare ./project --auto --output ready\n  diffo start ready --output run --seed 17 --count 100\n\nDefault: use a registered revision recipe. --auto and --discover send committed source excerpts to Codex; only use sources you may share. Output must be a new directory. A failed prepare does not publish prepared.json.")]
+    #[command(after_help = "Examples:\n  diffo prepare ./project --auto --output ready\n  diffo start ready --output run --seed 17 --count 100\n\nDefault: use a registered revision recipe. --auto and --discover send committed source excerpts to Codex; only use sources you may share. Output must be a new directory. A failed prepare does not publish prepared.json. Runs the scripts of the Diffo checkout in DIFFO_HOME, else of the checkout diffo was built in.")]
     Prepare {
         /// Local Git repository; automatic discovery reads committed sources at HEAD, not working-tree edits.
         project: PathBuf,

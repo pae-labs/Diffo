@@ -22,9 +22,11 @@ npx skills add pae-labs/Diffo
 skillshub add pae-labs/Diffo
 ```
 
-### 1. Build `diffo`
+### 1. Install `diffo`
 
 Requires Rust (`cargo`), Python 3.12+ with [`uv`](https://docs.astral.sh/uv/), and the Lean 4 toolchain(s) required by your target.
+
+Build it in a Diffo checkout:
 
 ```sh
 uv sync --frozen
@@ -32,6 +34,14 @@ cargo build --locked -p diffo-cli
 ```
 
 The CLI binary is built at `target/debug/diffo`.
+
+Or install it from crates.io. The package is `diffo-cli`; `cargo install diffo` installs an unrelated crate.
+
+```sh
+cargo install --locked diffo-cli
+```
+
+`prepare` and `check-input-types` run the Python scripts in a checkout's `agents/`. For an installed `diffo`, check out the tag matching `diffo --version`, run `uv sync --frozen` in it, and set `DIFFO_HOME` to that directory. The examples below use `target/debug/diffo`; with an installed binary, use `diffo`.
 
 ### 2. Onboard a Project
 

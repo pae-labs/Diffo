@@ -2,7 +2,7 @@
 
 > Looking to onboard a fresh project with custom types or outside the 8 built-in ABIs below? See the standardized onboarding guide in [docs/onboarding.md](onboarding.md).
 
-Use a trusted local Git checkout of the model. Most profiles discover both implementations in that checkout. External profiles require a separate original checkout. The following commands work from the Diffo checkout after `uv sync --frozen` and `cargo build --locked -p diffo-cli`:
+Use a trusted local Git checkout of the model. Most profiles discover both implementations in that checkout. External profiles require a separate original checkout. The following commands work from the Diffo checkout after `uv sync --frozen` and `cargo build --locked -p diffo-cli`. A `diffo` installed with `cargo install --locked diffo-cli` runs the `prepare` scripts of the Diffo checkout in `DIFFO_HOME`; check out the tag matching `diffo --version` and run `uv sync --frozen` there.
 
 ```sh
 target/debug/diffo prepare ./project --auto --output ready

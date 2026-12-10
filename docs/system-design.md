@@ -20,7 +20,7 @@ Diffo is a command-line tool, `diffo`, plus three small libraries. The tool is t
 | `diffo` (crates `diffo-core`, `diffo-fuzz`, `diffo-cli`) | Rust | Yes | Runs both sides, sorts results into the four cases, compares results through the policy, shrinks inputs, runs every check, stores and replays findings, writes Lean files. `diffo-fuzz` adds LibAFL. |
 | `diffo_hypothesis` | Python | Yes, the library. No, the generators built with it | A thin layer over Hypothesis: `Restriction`, the encoding of values into messages, and a process that answers the tool's requests. It is not a new property-based testing library. |
 | `Diffo` Lean library | Lean 4 | Yes | Decoding and encoding messages, a helper that turns a theorem's condition into a `rejected` answer, and templates for the Lean finding files. |
-| Auto-prepare & qualification scripts (`agents/`) | Python and prompt templates | The scripts yes, the agents' output no | Discovery, adapter construction, prompt templates, and qualification checks for `diffo prepare`. |
+| Auto-prepare & qualification scripts (`agents/`) | Python and prompt templates | The scripts yes, the agents' output no | Discovery, adapter construction, prompt templates, and qualification checks for `diffo prepare` and `diffo check-input-types`. `diffo` runs them from the checkout in `DIFFO_HOME`, else from the checkout it was built in. |
 | Target directories (`targets/<name>/`) | Any | No | Everything specific to one project: generators, the original-side driver, the Lean adapter, the comparison policy, and a manifest. Written by hand or by coding agents. |
 
 ## The unit we test: a theorem and its driver

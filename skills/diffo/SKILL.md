@@ -26,7 +26,9 @@ DIFFO_BIN="$(bash ./scripts/ensure_diffo.sh)"
 *(Adjust the path to `ensure_diffo.sh` relative to this skill's directory.)*
 
 What `ensure_diffo.sh` does:
-1. Uses `$DIFFO_BIN` or `diffo` on `PATH` if already installed.
+1. Uses `$DIFFO_BIN` or `diffo` on `PATH` if already installed. An installed
+   `diffo` (`cargo install --locked diffo-cli`) needs `DIFFO_HOME` set to a
+   Diffo checkout for `prepare` and `check-input-types`.
 2. Otherwise searches the current directory (and `$DIFFO_HOME`) for a Diffo
    checkout (`Cargo.toml` with `diffo-cli`), checks `cargo` and `uv`, and runs
    `uv sync --frozen && cargo build --locked -p diffo-cli` if `target/debug/diffo`
