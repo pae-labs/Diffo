@@ -35,11 +35,11 @@ This is how the 144 reported errors stand:
 
 | Wrong side | Reported | Fixed | Confirmed, not fixed | Awaiting maintainer feedback |
 |---|---:|---:|---:|---:|
-| Model | 137 | 37 | 2 | 98 |
-| Original | 7 | 0 | 4 | 3 |
-| All | 144 | 37 | 6 | 101 |
+| Model | 137 | 38 | 1 | 98 |
+| Original | 7 | 2 | 4 | 1 |
+| All | 144 | 40 | 5 | 99 |
 
-The 37 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models and 28 of the 29 that we reported to elk-lean. The six confirmed ones are the two in ELK, whose fixes are not merged yet, the two in FalkorDB's Rust code, which a maintainer reproduced on the current Rust `main`, the label without a text in elk-lean, which its author keeps for now, and `Multi.park` in leanin, whose fix is on a branch and not yet on `main`.
+The 40 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models, 28 of the 29 that we reported to elk-lean, the two in Haskell `cborg` and `Multi.park` in leanin. The five confirmed ones are the two in ELK, whose fixes are not merged yet, the two in FalkorDB's Rust code, which a maintainer reproduced on the current Rust `main`, and the label without a text in elk-lean, which its author keeps for now.
 
 The count grew in three steps. The first pass on `julia-in-lean` and the hand-picked batch of 13 models found 87 errors, and we reported them on 2026-12-03. On 2026-12-05 a second pass tested the pairs of functions that the first one had missed in time and raft-lean-squad; it found seven more errors, all in `parse` of time, and none in raft-lean-squad. On 2026-12-06 the sample of 20 models connected 16 repositories and found 54 errors across 8 projects (71 of 655 tested function pairs): 52 in the model across 7 projects and 2 in an original (`verified-fips-in-rust` and `@earendil-works/pi-coding-agent` 1.5.2).
 
@@ -57,15 +57,15 @@ These rules decide what the numbers above contain. When a status in the table [b
 
 ## Reported
 
-Last checked on 2026-12-09: of the 36 issues, seven are fixed: the five in elk-lean, python-formalization #16 and FalkorDB #4162. Six are confirmed: the three in ELK, with pull requests by the maintainer that are not merged yet, FalkorDB #4160 and #4161, which a maintainer reproduced on Rust `main` and typed as bugs, and leanin #66, which its maintainer closed on 2026-12-09 with the fix on the branch `dag/leanin-remaining`, not yet on `main`. The other 23 await maintainer feedback (including six of the seven filed on 2026-12-07 for the sample of 20 models, plus pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review).
+Last checked on 2026-12-12: of the 36 issues, ten are fixed: the five in elk-lean, python-formalization #16, FalkorDB #4162, cborg #391 and #392, whose fixes a maintainer merged and released in `cborg` 0.3.0.0 on 2026-12-11, and leanin #66, whose fix reached `main` on 2026-12-10. Five are confirmed: the three in ELK, with pull requests by the maintainer that are not merged yet, and FalkorDB #4160 and #4161, which a maintainer reproduced on Rust `main` and typed as bugs. The other 21 await maintainer feedback (including six of the seven filed on 2026-12-07 for the sample of 20 models, plus pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review).
 
 | Project | Wrong side | Error | Issue | Reported | Status |
 |---|---|---|---|---|---|
 | [julia-in-lean](julia-in-lean.md) | model | `log`, `log2` and `log10` of very small numbers | [julia-in-lean #3](https://github.com/MilesCranmer/julia-in-lean/issues/3) | 2026-12-03 | Awaiting maintainer feedback |
 | [julia-in-lean](julia-in-lean.md) | model | `sincosd` for `Float16` | [julia-in-lean #4](https://github.com/MilesCranmer/julia-in-lean/issues/4) | 2026-12-03 | Awaiting maintainer feedback |
 | [julia-in-lean](julia-in-lean.md) | model | `pack8bools` | [julia-in-lean #5](https://github.com/MilesCranmer/julia-in-lean/issues/5) | 2026-12-03 | Awaiting maintainer feedback |
-| [cborg](cborg.md) | original | Wrong bytes from `decodeWithByteSpan`, two causes | [cborg #391](https://github.com/well-typed/cborg/issues/391) | 2026-12-03 | Awaiting maintainer feedback |
-| [cborg](cborg.md) | original | Range checks in `fromFlatTerm` | [cborg #392](https://github.com/well-typed/cborg/issues/392) | 2026-12-03 | Awaiting maintainer feedback |
+| [cborg](cborg.md) | original | Wrong bytes from `decodeWithByteSpan`, two causes | [cborg #391](https://github.com/well-typed/cborg/issues/391) | 2026-12-03 | Fixed in [`dad9955`](https://github.com/well-typed/cborg/commit/dad9955213d34eed07097402b4b9793c0f481f2c), merged in [cborg pull request #393](https://github.com/well-typed/cborg/pull/393) and released in 0.3.0.0 |
+| [cborg](cborg.md) | original | Range checks in `fromFlatTerm` | [cborg #392](https://github.com/well-typed/cborg/issues/392) | 2026-12-03 | Fixed in [`0b495b6`](https://github.com/well-typed/cborg/commit/0b495b68d9a47b270c6b0d7606ec767aac1ea0fd), merged in [cborg pull request #393](https://github.com/well-typed/cborg/pull/393) and released in 0.3.0.0 |
 | [cborg](cborg.md) | model | Encoding of lists and output of `prettyHexEnc`, two errors | [katzenpost/cborg #3](https://github.com/katzenpost/cborg/issues/3) | 2026-12-03 | Awaiting maintainer feedback |
 | [falkordb](falkordb.md) | original | Integer beyond 64 bits from JavaScript | [FalkorDB #4160](https://github.com/FalkorDB/FalkorDB/issues/4160) | 2026-12-03 | Confirmed. Reproduced by a maintainer on Rust `main` (`2ad2e04750`) |
 | [falkordb](falkordb.md) | original | Map with a point under `__proto__` | [FalkorDB #4161](https://github.com/FalkorDB/FalkorDB/issues/4161) | 2026-12-03 | Confirmed. Reproduced by a maintainer on Rust `main` (`2ad2e04750`) |
@@ -88,7 +88,7 @@ Last checked on 2026-12-09: of the 36 issues, seven are fixed: the five in elk-l
 | [lean-multipart](lean-multipart.md) | model | Empty pieces of data | [lean-multipart #1](https://github.com/NitheeshWorks/lean-multipart/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
 | [lzstring-lean](lzstring-lean.md) | model | A space in place of `+` | [lzstring-lean #1](https://github.com/abreheret/lzstring-lean/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
 | [term-rewriting-lean](term-rewriting-lean.md) | model | White space in names, and output of problems, three errors | [term-rewriting-lean #2](https://github.com/NotBad4U/term-rewriting-lean/issues/2) | 2026-12-03 | Awaiting maintainer feedback |
-| [leanin](leanin.md) | model | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Confirmed. Issue closed; fix in [`52c1521`](https://github.com/scidonia/leanin/commit/52c152117edda049ceec54807093834011212e69) on branch `dag/leanin-remaining`, not on `main` yet |
+| [leanin](leanin.md) | model | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Fixed in [`52c1521`](https://github.com/scidonia/leanin/commit/52c152117edda049ceec54807093834011212e69), merged into `main` in [leanin pull request #97](https://github.com/scidonia/leanin/pull/97) |
 | [leanpi](leanpi.md) | model | Session state, guards, prompt/CLI tools, TUI rendering and rounding, 29 errors | [LeanPi #33](https://github.com/Beneficial-AI-Foundation/LeanPi/issues/33) | 2026-12-07 | Awaiting maintainer feedback |
 | [deepseek-harness-proof](deepseek-harness-proof.md) | model | `childNotice`, `AwaitWindow.submitLive`, `streamBuffer`/`committedCalls`, `byteWindow` and `cards`, five errors | [deepseek-harness-proof #3](https://github.com/Catenaris-Labs/deepseek-harness-proof/issues/3) | 2026-12-07 | Awaiting maintainer feedback |
 | [fn](fn.md) | model | Loop ticks, zero-trip `while` variant, fuel vs. bounds order and `Tuple`/`Proj` traps, four errors | [FN #1](https://github.com/yaojunhe123/FN/issues/1) | 2026-12-07 | Awaiting maintainer feedback |
