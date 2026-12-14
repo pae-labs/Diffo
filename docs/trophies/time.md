@@ -44,7 +44,7 @@ We suspected all four errors when we read the model to write the driver. The run
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
 | 1 to 4 | All four errors | [time #2](https://github.com/bergmannjg/time/issues/2) | 2026-12-03 | Fixed in [`6fe017e`](https://github.com/bergmannjg/time/commit/6fe017e81f87cf25a97fa92dccd8dc00bedbb895). Closed as completed on 2026-12-14 |
-| P1 to P12 | The errors in `parse` of the second pass | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Closed as completed on 2026-12-14 and fixed in part in [`9b34456`](https://github.com/bergmannjg/time/commit/9b34456e58adda048a72aaaae9f521fb8b5e2b74): P1, P4 and P8 to P11 are fixed, P3, P6 and P12 in part, and P2, P5 and P7 stay |
+| P1 to P12 | The errors in `parse` of the second pass | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Fixed in part in [`9b34456`](https://github.com/bergmannjg/time/commit/9b34456e58adda048a72aaaae9f521fb8b5e2b74), closed as completed on 2026-12-14: P1, P4 and P8 to P11 are fixed, P3, P6 and P12 in part, and P2, P5 and P7 stay |
 
 The issue suggests a small fix for all four. With it the model, its tests and its proofs still build. We then printed the results of seven of the functions for 50,001 dates and 93,574 combinations of year, week and day, without using Diffo (`Compare.hs` and `Compare.lean`). The fixed model and Haskell give the same 143,575 lines, and the unmodified model differs on 109,890 of them.
 
@@ -64,7 +64,7 @@ The fix of #3 is `9b34456`. It adds a test for each of the twelve items. It fixe
 | P8 to P11 | Fixed. |
 | P12 | Fixed in part. `%p`, `%I` and `%s` are accepted. `%P`, `%l`, `%k` and a negative `%s` are still refused. |
 
-The author gives no reason for P2, P5 and P7. So of the seven errors of #3 that we count, two are fixed and five are not: P3 and P6 still differ from Haskell on the examples of the report, and P2, P5 and P7 are kept.
+The author gives no reason for P2, P5 and P7. So of the seven errors of #3 that we count, two are fixed and five are confirmed, not fixed: the author fixed P3 and P6 only in part, and keeps P2, P5 and P7, as the author of elk-lean keeps the label without a text.
 
 ## How to fix
 
