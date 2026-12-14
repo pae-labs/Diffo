@@ -35,11 +35,11 @@ This is how the 144 reported errors stand:
 
 | Wrong side | Reported | Fixed | Confirmed, not fixed | Awaiting maintainer feedback |
 |---|---:|---:|---:|---:|
-| Model | 137 | 41 | 1 | 95 |
+| Model | 137 | 47 | 1 | 89 |
 | Original | 7 | 2 | 4 | 1 |
-| All | 144 | 43 | 5 | 96 |
+| All | 144 | 49 | 5 | 90 |
 
-The 43 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models, 28 of the 29 that we reported to elk-lean, the three of tensor-sieve, the two in Haskell `cborg` and `Multi.park` in leanin. The five confirmed ones are the two in ELK, whose fixes are not merged yet, the two in FalkorDB's Rust code, which a maintainer reproduced on the current Rust `main`, and the label without a text in elk-lean, which its author keeps for now.
+The 49 fixed errors are the seven of python-formalization, the two in FalkorDB's Lean models, 28 of the 29 that we reported to elk-lean, the three of tensor-sieve, the six in time, the two in Haskell `cborg` and `Multi.park` in leanin. The five confirmed ones are the two in ELK, whose fixes are not merged yet, the two in FalkorDB's Rust code, which a maintainer reproduced on the current Rust `main`, and the label without a text in elk-lean, which its author keeps for now.
 
 The count grew in three steps. The first pass on `julia-in-lean` and the hand-picked batch of 13 models found 87 errors, and we reported them on 2026-12-03. On 2026-12-05 a second pass tested the pairs of functions that the first one had missed in time and raft-lean-squad; it found seven more errors, all in `parse` of time, and none in raft-lean-squad. On 2026-12-06 the sample of 20 models connected 16 repositories and found 54 errors across 8 projects (71 of 655 tested function pairs): 52 in the model across 7 projects and 2 in an original (`verified-fips-in-rust` and `@earendil-works/pi-coding-agent` 1.5.2).
 
@@ -57,7 +57,7 @@ These rules decide what the numbers above contain. When a status in the table [b
 
 ## Reported
 
-Last checked on 2026-12-13: of the 36 issues, eleven are fixed: the five in elk-lean, python-formalization #16, FalkorDB #4162, cborg #391 and #392, whose fixes a maintainer merged and released in `cborg` 0.3.0.0 on 2026-12-11, leanin #66, whose fix reached `main` on 2026-12-10, and tensor-sieve #1, fixed on 2026-12-13. Five are confirmed: the three in ELK, with pull requests by the maintainer that are not merged yet, and FalkorDB #4160 and #4161, which a maintainer reproduced on Rust `main` and typed as bugs. The other 20 await maintainer feedback (including five of the seven filed on 2026-12-07 for the sample of 20 models, plus pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review, and #12912 has not been reopened).
+Last checked on 2026-12-14: of the 36 issues, twelve are fixed: the five in elk-lean, python-formalization #16, FalkorDB #4162, cborg #391 and #392, whose fixes a maintainer merged and released in `cborg` 0.3.0.0 on 2026-12-11, leanin #66, whose fix reached `main` on 2026-12-10, tensor-sieve #1, fixed on 2026-12-13, and time #2, fixed on 2026-12-14. Five are confirmed: the three in ELK, with pull requests by the maintainer that are not merged yet, and FalkorDB #4160 and #4161, which a maintainer reproduced on Rust `main` and typed as bugs. One more, time #3, is closed and fixed in part: two of its seven errors are fixed, and the other five still differ from Haskell or are kept without a reason. The other 18 await maintainer feedback (including five of the seven filed on 2026-12-07 for the sample of 20 models, plus pi #12912 filed on 2026-12-08; `earendil-works/pi` auto-closes new-contributor issues with label `untriaged` until daily maintainer review, and #12912 has not been reopened).
 
 | Project | Wrong side | Error | Issue | Reported | Status |
 |---|---|---|---|---|---|
@@ -76,8 +76,8 @@ Last checked on 2026-12-13: of the 36 issues, eleven are fixed: the five in elk-
 | [elk-lean](elk-lean.md) | model | Self loops lose their bends | [elk-lean #1](https://github.com/openedges/elk-lean/issues/1) | 2026-12-03 | Fixed in [`a96fd19`](https://github.com/openedges/elk-lean/commit/a96fd199be09b28243dba853dd97b82694039d84) |
 | [elk-lean](elk-lean.md) | model | Joining of long edges, port spacing and cached port sides, three errors | [elk-lean #2](https://github.com/openedges/elk-lean/issues/2) | 2026-12-03 | Fixed in [`72d8684`](https://github.com/openedges/elk-lean/commit/72d8684099d9060e154f1f986b0b39ad2fe92073) |
 | [python-formalization](python-formalization.md) | model | Seven errors, and theorems that are false for extreme inputs | [python-formalization #16](https://github.com/Broyojo/python-formalization/issues/16) | 2026-12-03 | Fixed in [`fae21f3`](https://github.com/Broyojo/python-formalization/commit/fae21f3a110e2aae7c3404f8fd39520679644887) |
-| [time](time.md) | model | Weekdays and weeks of early dates and invalid days, four errors | [time #2](https://github.com/bergmannjg/time/issues/2) | 2026-12-03 | Awaiting maintainer feedback |
-| [time](time.md) | model | `parse`: twelve errors, P1 to P7 found by Diffo, P8 to P12 by reading the code | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Awaiting maintainer feedback |
+| [time](time.md) | model | Weekdays and weeks of early dates and invalid days, four errors | [time #2](https://github.com/bergmannjg/time/issues/2) | 2026-12-03 | Fixed in [`6fe017e`](https://github.com/bergmannjg/time/commit/6fe017e81f87cf25a97fa92dccd8dc00bedbb895). Closed as completed on 2026-12-14 |
+| [time](time.md) | model | `parse`: twelve errors, P1 to P7 found by Diffo, P8 to P12 by reading the code | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Closed as completed on 2026-12-14 and fixed in part in [`9b34456`](https://github.com/bergmannjg/time/commit/9b34456e58adda048a72aaaae9f521fb8b5e2b74): P1 and P4 are fixed, P3 and P6 still differ from Haskell, and P2, P5 and P7 stay, with the author's tests asserting the model's answers |
 | [raft-lean-squad](raft-lean-squad.md) | model | `applyAppendEntries` keeps old entries behind a conflict | [raft-lean-squad #262](https://github.com/dsyme/raft-lean-squad/issues/262) | 2026-12-03 | Awaiting maintainer feedback |
 | [raft-lean-squad](raft-lean-squad.md) | model | `Progress.resetState` leaves the window full | [raft-lean-squad #263](https://github.com/dsyme/raft-lean-squad/issues/263) | 2026-12-03 | Awaiting maintainer feedback |
 | [raft-lean-squad](raft-lean-squad.md) | model | `matchTerm` and `limitSize` at the edge of their inputs, two errors | [raft-lean-squad #264](https://github.com/dsyme/raft-lean-squad/issues/264) | 2026-12-03 | Awaiting maintainer feedback |

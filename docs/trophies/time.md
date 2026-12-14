@@ -43,12 +43,32 @@ We suspected all four errors when we read the model to write the driver. The run
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 to 4 | All four errors | [time #2](https://github.com/bergmannjg/time/issues/2) | 2026-12-03 | Awaiting maintainer feedback |
-| P1 to P12 | The errors in `parse` of the second pass | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Awaiting maintainer feedback |
+| 1 to 4 | All four errors | [time #2](https://github.com/bergmannjg/time/issues/2) | 2026-12-03 | Fixed in [`6fe017e`](https://github.com/bergmannjg/time/commit/6fe017e81f87cf25a97fa92dccd8dc00bedbb895). Closed as completed on 2026-12-14 |
+| P1 to P12 | The errors in `parse` of the second pass | [time #3](https://github.com/bergmannjg/time/issues/3) | 2026-12-06 | Closed as completed on 2026-12-14 and fixed in part in [`9b34456`](https://github.com/bergmannjg/time/commit/9b34456e58adda048a72aaaae9f521fb8b5e2b74): P1, P4 and P8 to P11 are fixed, P3, P6 and P12 in part, and P2, P5 and P7 stay |
 
 The issue suggests a small fix for all four. With it the model, its tests and its proofs still build. We then printed the results of seven of the functions for 50,001 dates and 93,574 combinations of year, week and day, without using Diffo (`Compare.hs` and `Compare.lean`). The fixed model and Haskell give the same 143,575 lines, and the unmodified model differs on 109,890 of them.
 
+On 2026-12-14 the author closed both issues as completed, without a comment. The fix of #2 is `6fe017e`. It makes the four changes of the issue and adds a test for each in `test/Test/Calendar.lean`. It is our fix, except that it leaves `clipToNonemptyIco?` as it is. At `9b34456`, the head of `main`, the model, its tests and its proofs build, `lake test` passes, and the model and `time` 1.12.2 give the same 143,575 lines of `Compare.hs` and `Compare.lean`.
+
+The fix of #3 is `9b34456`. It adds a test for each of the twelve items. It fixes six of them, three in part, and leaves three in place. We ran the 29 lines of `secondpass-output.txt` on `9b34456`: the model agrees with Haskell on 18 of them, and the unmodified model on none. The nine that still differ are two of P2, two of P3, two of P5, two of P6 and one of P7.
+
+| Item | On `9b34456` |
+|---|---|
+| P1 | Fixed: `""`, `"%H:%M"` and `"%Y"` now give 1 January 1970. One difference with another cause remains: `%d` or `%e` without a month gives the first of the month, and Haskell gives that day of January. We have not reported it. |
+| P2 | Stays. The author's test asserts that `"%Y"` on `"999"` gives none. Haskell gives the year 999. |
+| P3 | Fixed in part. `%C` with `%y`, and `%e` with a month, now agree with Haskell. `%C` alone gives the year 300 and Haskell the year 370, and the author's test asserts the year 300. `%f`, `%G` and `%g` are still dropped. |
+| P4 | Fixed. |
+| P5 | Stays. The author notes "exact match". |
+| P6 | Fixed in part. Ten zone names are accepted: `UTC`, `GMT`, `EST`, `EDT`, `CST`, `CDT`, `MST`, `MDT`, `PST` and `PDT`. A numeric offset such as `+0100` is read but gives the zone 0, where Haskell gives 60 minutes. The military letter `A` is refused, where Haskell gives 60 minutes. The summer flag of `PDT` is false, where Haskell's is true. |
+| P7 | Stays. The author notes that a space in the format matches exactly one space. |
+| P8 to P11 | Fixed. |
+| P12 | Fixed in part. `%p`, `%I` and `%s` are accepted. `%P`, `%l`, `%k` and a negative `%s` are still refused. |
+
+The author gives no reason for P2, P5 and P7. So of the seven errors of #3 that we count, two are fixed and five are not: P3 and P6 still differ from Haskell on the examples of the report, and P2, P5 and P7 are kept.
+
 ## How to fix
+
+Errors 1 to 4 were fixed upstream by the author in `6fe017e`, with the changes of the first four rows. For `parse`, `9b34456` makes changes like ours for P1, P4 and P8 to P11 and part of those for P3 and P6, and implements `%p`, `%I` and `%s` of P12. It leaves P2, P5 and P7 ([above](#where-the-reports-stand)). The last column says what was missing before that.
 
 | Error | Place | Change | Why it agrees with the original | What was tested | What is missing |
 |---|---|---|---|---|---|
