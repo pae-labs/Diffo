@@ -79,7 +79,7 @@ lean:     {"ok":{"tuple":[{"int":"1"}]}}
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Fixed. Confirmed by a maintainer on 2026-12-08 ("Real model bug") and queued as roadmap item M2. The maintainer closed the issue on 2026-12-09 with the fix [`52c1521`](https://github.com/scidonia/leanin/commit/52c152117edda049ceec54807093834011212e69) ("model: refuse park transitions while stopping") on the branch `dag/leanin-remaining`, which reached `main` on 2026-12-10 in [leanin pull request #97](https://github.com/scidonia/leanin/pull/97) and release v0.15.0 on 2026-12-15 |
+| 1 | `Multi.park` parks a worker after a stop | [leanin #66](https://github.com/scidonia/leanin/issues/66) | 2026-12-07 | Fixed. Confirmed by a maintainer on 2026-12-08 ("Real model bug") and queued as roadmap item M2. The maintainer closed the issue on 2026-12-09 with the fix [`52c1521`](https://github.com/scidonia/leanin/commit/52c152117edda049ceec54807093834011212e69) ("model: refuse park transitions while stopping") on the branch `dag/leanin-remaining`, which reached `main` on 2026-12-10 in [leanin pull request #97](https://github.com/scidonia/leanin/pull/97) and in the release v0.10.0 on the same day |
 
 ## Appendix: Reproduction
 
