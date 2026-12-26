@@ -63,8 +63,8 @@ We suspected all five while we read both sides to write the driver, and the firs
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 | `applyAppendEntries` | [raft-lean-squad #262](https://github.com/dsyme/raft-lean-squad/issues/262) | 2026-12-03 | Awaiting maintainer feedback |
-| 2 | `Progress.resetState` | [raft-lean-squad #263](https://github.com/dsyme/raft-lean-squad/issues/263) | 2026-12-03 | Awaiting maintainer feedback |
+| 1 | `applyAppendEntries` | [raft-lean-squad #262](https://github.com/dsyme/raft-lean-squad/issues/262) | 2026-12-03 | Awaiting maintainer feedback; fix offered in [raft-lean-squad pull request #265](https://github.com/dsyme/raft-lean-squad/pull/265) on 2026-12-25 |
+| 2 | `Progress.resetState` | [raft-lean-squad #263](https://github.com/dsyme/raft-lean-squad/issues/263) | 2026-12-03 | Awaiting maintainer feedback; fix offered in [raft-lean-squad pull request #266](https://github.com/dsyme/raft-lean-squad/pull/266) on 2026-12-25 |
 | 4, 5 | `matchTerm` and `limitSize` | [raft-lean-squad #264](https://github.com/dsyme/raft-lean-squad/issues/264) | 2026-12-03 | Awaiting maintainer feedback |
 | 3 | `compact` | [pull request #257](https://github.com/dsyme/raft-lean-squad/pull/257), not by us | no need | Known before |
 

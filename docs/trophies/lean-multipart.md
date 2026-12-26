@@ -71,7 +71,7 @@ Lean:     {"ok":{"list":[{"tuple":[{"int":"0"},{"list":[{"str":"start"},{"tuple"
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 | Empty pieces of data | [lean-multipart #1](https://github.com/NitheeshWorks/lean-multipart/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
+| 1 | Empty pieces of data | [lean-multipart #1](https://github.com/NitheeshWorks/lean-multipart/issues/1) | 2026-12-03 | Awaiting maintainer feedback; fix offered in [lean-multipart pull request #2](https://github.com/NitheeshWorks/lean-multipart/pull/2) on 2026-12-25 |
 
 ## How to fix
 

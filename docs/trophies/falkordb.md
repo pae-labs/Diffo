@@ -55,7 +55,7 @@ On 2026-12-03 we searched all 3,988 issues and pull requests with their comments
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 0 | Integer beyond 64 bits from JavaScript | [FalkorDB #4160](https://github.com/FalkorDB/FalkorDB/issues/4160) | 2026-12-03 | Confirmed on 2026-12-09: a maintainer reproduced it on Rust `main` (`2ad2e04750`) and set the type to Bug. Not fixed yet |
+| 0 | Integer beyond 64 bits from JavaScript | [FalkorDB #4160](https://github.com/FalkorDB/FalkorDB/issues/4160) | 2026-12-03 | Confirmed on 2026-12-09: a maintainer reproduced it on Rust `main` (`2ad2e04750`) and set the type to Bug. Fix offered in [FalkorDB pull request #4509](https://github.com/FalkorDB/FalkorDB/pull/4509) on 2026-12-25; not merged yet |
 | 4 | Map with a point under `__proto__` | [FalkorDB #4161](https://github.com/FalkorDB/FalkorDB/issues/4161) | 2026-12-03 | Confirmed on 2026-12-09: a maintainer reproduced it on Rust `main` (`2ad2e04750`) and set the type to Bug. Fixed in [`d5e90b8`](https://github.com/FalkorDB/FalkorDB/commit/d5e90b814846edd72a3d49c6d0dfd20841ecd4b6), merged in [FalkorDB pull request #4235](https://github.com/FalkorDB/FalkorDB/pull/4235) on 2026-12-17. Closed as completed on 2026-12-17 |
 | 3 | Wrong bracket in error messages | [FalkorDB #3555](https://github.com/FalkorDB/FalkorDB/issues/3555), not by us | no need | Known before |
 | 1, 2 | The two errors in the model | [FalkorDB #4162](https://github.com/FalkorDB/FalkorDB/issues/4162) | 2026-12-03 | Fixed in [FalkorDB pull request #4158](https://github.com/FalkorDB/FalkorDB/pull/4158), merged on 2026-12-06 as `9123fe3` |

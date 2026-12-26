@@ -57,7 +57,7 @@ Lean:        {"ok":{"tuple":[{"list":[]}]}}
 
 | # | Error | Issue | Reported | Status |
 |---|---|---|---|---|
-| 1 | `decompressFromEncodedURIComponent` | [lzstring-lean #1](https://github.com/abreheret/lzstring-lean/issues/1) | 2026-12-03 | Awaiting maintainer feedback |
+| 1 | `decompressFromEncodedURIComponent` | [lzstring-lean #1](https://github.com/abreheret/lzstring-lean/issues/1) | 2026-12-03 | Awaiting maintainer feedback; fix offered in [lzstring-lean pull request #2](https://github.com/abreheret/lzstring-lean/pull/2) on 2026-12-25 |
 
 ## How to fix
 
